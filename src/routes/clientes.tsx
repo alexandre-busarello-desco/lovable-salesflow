@@ -32,6 +32,9 @@ function ClientesPage() {
   const [owner, setOwner] = useState("Todos");
   const [sort, setSort] = useState("Mais recente");
   const [view, setView] = useState<View>("table");
+  const [createOpen, setCreateOpen] = useState(false);
+  const [extras, setExtras] = useState<Cliente[]>([]);
+  const clientes = useMemo(() => [...extras, ...initialClientes], [extras]);
 
   const filtered = useMemo(() => {
     let list = clientes.filter((c) => {
