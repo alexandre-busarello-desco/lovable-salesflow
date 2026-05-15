@@ -53,7 +53,7 @@ function ClientesPage() {
     if (sort === "Nome") list = [...list].sort((a, b) => a.name.localeCompare(b.name));
     else if (sort === "Valor investido") list = [...list].sort((a, b) => b.monthly - a.monthly);
     return list;
-  }, [query, status, owner, sort]);
+  }, [query, status, owner, sort, clientes]);
 
   return (
     <div className="space-y-6">
