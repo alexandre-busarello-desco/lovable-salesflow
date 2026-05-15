@@ -37,7 +37,9 @@ function ClientesPage() {
   const [sort, setSort] = useState("Mais recente");
   const [view, setView] = useState<View>("table");
   const [createOpen, setCreateOpen] = useState(false);
+  const [details, setDetails] = useState<Cliente | null>(null);
   const navigate = useNavigate();
+  const openDetails = (c: Cliente) => setDetails(c);
   const [extras, setExtras] = useState<Cliente[]>([]);
   const clientes = useMemo(() => [...extras, ...initialClientes], [extras]);
 
