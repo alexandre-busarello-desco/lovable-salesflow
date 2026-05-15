@@ -108,23 +108,9 @@ export function TemplateEditorModal({
             </div>
 
             <div>
-              <Label>Canais</Label>
-              <div className="mt-1.5 flex gap-2">
-                {(["WhatsApp", "E-mail", "SMS"] as Channel[]).map((c) => (
-                  <button
-                    key={c}
-                    type="button"
-                    onClick={() => toggle(c)}
-                    className={cn(
-                      "rounded-md border px-3 py-1.5 text-sm",
-                      chans.includes(c)
-                        ? "border-primary bg-primary/10 text-primary"
-                        : "border-border bg-card text-muted-foreground",
-                    )}
-                  >
-                    {c}
-                  </button>
-                ))}
+              <Label>Canal</Label>
+              <div className="mt-1.5 inline-flex items-center gap-1.5 rounded-md border border-primary bg-primary/10 px-3 py-1.5 text-sm text-primary">
+                WhatsApp
               </div>
             </div>
 
