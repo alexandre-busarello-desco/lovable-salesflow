@@ -43,6 +43,7 @@ function FollowUpPage() {
   const [draft, setDraft] = useState("");
   const [status, setStatus] = useState("Online");
   const [statusOpen, setStatusOpen] = useState(false);
+  const [mobileView, setMobileView] = useState<"list" | "chat">("list");
 
   useEffect(() => {
     try {
