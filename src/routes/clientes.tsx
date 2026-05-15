@@ -1,18 +1,22 @@
 import { useState, useMemo } from "react";
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import {
   Search, Plus, Users, Star, DollarSign, AlertTriangle,
-  LayoutGrid, List, MoreVertical, ChevronLeft, ChevronRight,
+  LayoutGrid, List, MoreVertical, ChevronLeft, ChevronRight, Eye,
 } from "lucide-react";
 import { KpiCard } from "@/components/dashboard/KpiCard";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import {
+  DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
 import {
   clientes as initialClientes, initials, statusLabel, statusClasses, fmtBRL,
   type ClienteStatus, type Cliente,
 } from "@/components/clientes/data";
 import { NewClienteDrawer } from "@/components/clientes/NewClienteDrawer";
+import { ClienteDetailsDrawer } from "@/components/clientes/ClienteDetailsDrawer";
 
 export const Route = createFileRoute("/clientes")({
   head: () => ({
@@ -33,7 +37,9 @@ function ClientesPage() {
   const [sort, setSort] = useState("Mais recente");
   const [view, setView] = useState<View>("table");
   const [createOpen, setCreateOpen] = useState(false);
+  const [details, setDetails] = useState<Cliente | null>(null);
   const navigate = useNavigate();
+  const openDetails = (c: Cliente) => setDetails(c);
   const [extras, setExtras] = useState<Cliente[]>([]);
   const clientes = useMemo(() => [...extras, ...initialClientes], [extras]);
 
@@ -141,7 +147,7 @@ function ClientesPage() {
                 {filtered.map((c) => (
                   <tr
                     key={c.id}
-                    onClick={() => navigate({ to: "/clientes/$id", params: { id: c.id } })}
+                    onClick={() => openDetails(c)}
                     className="group cursor-pointer transition-colors hover:bg-muted/40"
                   >
                     <td className="px-5 py-3">
@@ -159,17 +165,27 @@ function ClientesPage() {
                     <td className="px-5 py-3 text-foreground">{c.owner}</td>
                     <td className="px-5 py-3"><StatusPill status={c.status} /></td>
                     <td className="px-5 py-3 text-muted-foreground">{c.lastContact}</td>
-                    <td className="px-5 py-3">
-                      <button
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          navigate({ to: "/clientes/$id", params: { id: c.id } });
-                        }}
-                        className="rounded-md p-1 text-muted-foreground opacity-0 transition-opacity hover:bg-muted group-hover:opacity-100"
-                        aria-label="Ver detalhes"
-                      >
-                        <MoreVertical className="h-4 w-4" />
-                      </button>
+                    <td className="px-5 py-3" onClick={(e) => e.stopPropagation()}>
+                      <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                          <button
+                            className="rounded-md p-1 text-muted-foreground opacity-0 transition-opacity hover:bg-muted group-hover:opacity-100 data-[state=open]:opacity-100"
+                            aria-label="Abrir menu"
+                          >
+                            <MoreVertical className="h-4 w-4" />
+                          </button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end">
+                          <DropdownMenuItem onSelect={() => openDetails(c)}>
+                            <Eye className="mr-2 h-4 w-4" /> Ver detalhes
+                          </DropdownMenuItem>
+                          <DropdownMenuItem
+                            onSelect={() => navigate({ to: "/clientes/$id", params: { id: c.id } })}
+                          >
+                            Abrir perfil completo
+                          </DropdownMenuItem>
+                        </DropdownMenuContent>
+                      </DropdownMenu>
                     </td>
                   </tr>
                 ))}
@@ -180,11 +196,11 @@ function ClientesPage() {
       ) : (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           {filtered.map((c) => (
-            <Link
+            <button
               key={c.id}
-              to="/clientes/$id"
-              params={{ id: c.id }}
-              className="rounded-xl border border-border bg-card p-5 shadow-card transition-all hover:border-primary/40 hover:shadow-md"
+              type="button"
+              onClick={() => openDetails(c)}
+              className="rounded-xl border border-border bg-card p-5 text-left shadow-card transition-all hover:border-primary/40 hover:shadow-md"
             >
               <div className="flex items-start gap-3">
                 <Avatar name={c.name} size="lg" />
@@ -214,7 +230,7 @@ function ClientesPage() {
                   <div className="font-medium text-foreground">{c.lastContact}</div>
                 </div>
               </div>
-            </Link>
+            </button>
           ))}
         </div>
       )}
@@ -240,6 +256,11 @@ function ClientesPage() {
         open={createOpen}
         onClose={() => setCreateOpen(false)}
         onCreate={(c) => setExtras((prev) => [c, ...prev])}
+      />
+      <ClienteDetailsDrawer
+        cliente={details}
+        open={details !== null}
+        onClose={() => setDetails(null)}
       />
     </div>
   );
