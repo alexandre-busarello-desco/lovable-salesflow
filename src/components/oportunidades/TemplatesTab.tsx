@@ -2,7 +2,6 @@ import { useMemo, useState } from "react";
 import { Search, MoreHorizontal, MessageCircle } from "lucide-react";
 import { toast } from "sonner";
 import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import {
   templates as allTemplates,
