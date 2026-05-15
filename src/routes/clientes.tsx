@@ -196,11 +196,11 @@ function ClientesPage() {
       ) : (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           {filtered.map((c) => (
-            <Link
+            <button
               key={c.id}
-              to="/clientes/$id"
-              params={{ id: c.id }}
-              className="rounded-xl border border-border bg-card p-5 shadow-card transition-all hover:border-primary/40 hover:shadow-md"
+              type="button"
+              onClick={() => openDetails(c)}
+              className="rounded-xl border border-border bg-card p-5 text-left shadow-card transition-all hover:border-primary/40 hover:shadow-md"
             >
               <div className="flex items-start gap-3">
                 <Avatar name={c.name} size="lg" />
@@ -230,7 +230,7 @@ function ClientesPage() {
                   <div className="font-medium text-foreground">{c.lastContact}</div>
                 </div>
               </div>
-            </Link>
+            </button>
           ))}
         </div>
       )}
