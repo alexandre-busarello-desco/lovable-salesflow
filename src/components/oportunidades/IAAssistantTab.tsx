@@ -186,21 +186,8 @@ export function IAAssistantTab() {
 
           <div>
             <Label className="text-xs uppercase tracking-wide">Canal</Label>
-            <div className="mt-2 flex gap-2">
-              {["WhatsApp", "E-mail", "SMS"].map((c) => (
-                <button
-                  key={c}
-                  onClick={() => setChannel(c)}
-                  className={cn(
-                    "flex-1 rounded-md border px-2 py-1.5 text-xs font-medium",
-                    channel === c
-                      ? "border-primary bg-primary/10 text-primary"
-                      : "border-border text-muted-foreground",
-                  )}
-                >
-                  {c}
-                </button>
-              ))}
+            <div className="mt-2 inline-flex items-center gap-1.5 rounded-md border border-primary bg-primary/10 px-3 py-1.5 text-xs font-medium text-primary">
+              WhatsApp
             </div>
           </div>
 
