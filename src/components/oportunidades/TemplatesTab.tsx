@@ -128,11 +128,9 @@ export function TemplatesTab({ onOpen }: { onOpen: (t?: Template) => void }) {
                 </span>
               </div>
 
-              <div className="mt-2 flex items-center gap-2 text-muted-foreground">
-                {t.channels.map((c) => {
-                  const Icon = channelIcon(c);
-                  return <Icon key={c} className="h-3.5 w-3.5" />;
-                })}
+              <div className="mt-2 flex items-center gap-1.5 text-xs text-muted-foreground">
+                <MessageCircle className="h-3.5 w-3.5" />
+                WhatsApp
               </div>
 
               <div className="mt-3 line-clamp-3 rounded-lg bg-muted/70 p-3 text-xs text-muted-foreground">
