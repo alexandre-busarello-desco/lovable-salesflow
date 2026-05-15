@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { X, Save, Plus, Phone, Mail, Calendar, FileText, StickyNote, Building2, Check } from "lucide-react";
+import { Save, Plus, Phone, Mail, Calendar, FileText, StickyNote, Building2, Check } from "lucide-react";
 import { Sheet, SheetContent, SheetOverlay, SheetPortal } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
