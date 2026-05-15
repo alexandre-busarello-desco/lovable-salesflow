@@ -2,17 +2,21 @@ import { useState, useMemo } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import {
   Search, Plus, Users, Star, DollarSign, AlertTriangle,
-  LayoutGrid, List, MoreVertical, ChevronLeft, ChevronRight,
+  LayoutGrid, List, MoreVertical, ChevronLeft, ChevronRight, Eye,
 } from "lucide-react";
 import { KpiCard } from "@/components/dashboard/KpiCard";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import {
+  DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
 import {
   clientes as initialClientes, initials, statusLabel, statusClasses, fmtBRL,
   type ClienteStatus, type Cliente,
 } from "@/components/clientes/data";
 import { NewClienteDrawer } from "@/components/clientes/NewClienteDrawer";
+import { ClienteDetailsDrawer } from "@/components/clientes/ClienteDetailsDrawer";
 
 export const Route = createFileRoute("/clientes")({
   head: () => ({
