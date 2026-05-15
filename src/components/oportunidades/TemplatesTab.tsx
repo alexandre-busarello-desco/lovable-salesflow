@@ -1,8 +1,7 @@
 import { useMemo, useState } from "react";
-import { Search, Plus, MoreHorizontal, MessageCircle } from "lucide-react";
+import { Search, MoreHorizontal, MessageCircle } from "lucide-react";
 import { toast } from "sonner";
 import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import {
   templates as allTemplates,
@@ -99,14 +98,10 @@ export function TemplatesTab({ onOpen }: { onOpen: (t?: Template) => void }) {
       </aside>
 
       <div className="flex-1">
-        <div className="mb-4 flex items-center justify-between">
+        <div className="mb-4">
           <p className="text-sm text-muted-foreground">
             <span className="font-semibold text-foreground">{filtered.length}</span> templates
           </p>
-          <Button onClick={() => onOpen()} className="gap-2">
-            <Plus className="h-4 w-4" />
-            Novo Template
-          </Button>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
