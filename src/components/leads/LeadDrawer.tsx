@@ -330,7 +330,6 @@ export function LeadDrawer({ open, onClose, lead, onSave }: Props) {
             </Button>
           </div>
         </SheetContent>
-      </SheetPortal>
     </Sheet>
   );
 }
