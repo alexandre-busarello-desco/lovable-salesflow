@@ -35,7 +35,7 @@ export const templates: Template[] = [
     id: "1",
     name: "Primeiro contato — Saudação",
     category: "Aquecimento",
-    channels: ["WhatsApp", "E-mail"],
+    channels: ["WhatsApp"],
     message:
       "Olá {nome}! Tudo bem? Sou {vendedor} da SalesFlow. Vi que {empresa} atua no setor de {setor} e gostaria de entender melhor seus desafios. Tem 15 minutos para uma conversa rápida esta semana?",
     variables: ["{nome}", "{vendedor}", "{empresa}", "{setor}"],
@@ -57,7 +57,7 @@ export const templates: Template[] = [
     id: "3",
     name: "Reengajamento — Lead frio",
     category: "Reengajamento",
-    channels: ["E-mail"],
+    channels: ["WhatsApp"],
     message:
       "Olá {nome}, faz um tempo que não conversamos. Sei que {empresa} estava avaliando {solucao} — ainda faz sentido para o momento atual? Posso compartilhar novidades que podem te interessar.",
     variables: ["{nome}", "{empresa}", "{solucao}"],
@@ -90,7 +90,7 @@ export const templates: Template[] = [
     id: "6",
     name: "Urgência — Fim de mês",
     category: "Negociação",
-    channels: ["WhatsApp", "E-mail"],
+    channels: ["WhatsApp"],
     message:
       "{nome}, abrimos uma condição especial até o final do mês para fechamentos: {desconto}% adicional. Vale conversarmos hoje?",
     variables: ["{nome}", "{desconto}"],
@@ -112,7 +112,7 @@ export const templates: Template[] = [
     id: "8",
     name: "Aniversário de cliente — 1 ano",
     category: "Pós-venda",
-    channels: ["E-mail"],
+    channels: ["WhatsApp"],
     message:
       "{nome}, hoje completa 1 ano que {empresa} confia na SalesFlow! 🥳 Obrigado pela parceria — temos uma surpresa para você.",
     variables: ["{nome}", "{empresa}"],
@@ -146,11 +146,11 @@ export const statusColors: Record<ScheduleStatus, string> = {
 export const schedules: Schedule[] = [
   { id: "1", status: "Agendada", recipient: "Juliana Pires", company: "Boreal Foods", template: "Follow-up sem resposta — 3 dias", channel: "WhatsApp", when: "amanhã 09:00", createdBy: "Ana Costa" },
   { id: "2", status: "Agendada", recipient: "Patrícia Souza", company: "Vortex Logística", template: "Pós-proposta — Lembrete", channel: "WhatsApp", when: "em 2 dias", createdBy: "Bruno Lima" },
-  { id: "3", status: "Enviada", recipient: "Camila Rocha", company: "Skyline Ventures", template: "Reengajamento — Lead frio", channel: "E-mail", when: "há 1h", createdBy: "Carla Mendes" },
+  { id: "3", status: "Enviada", recipient: "Camila Rocha", company: "Skyline Ventures", template: "Reengajamento — Lead frio", channel: "WhatsApp", when: "há 1h", createdBy: "Carla Mendes" },
   { id: "4", status: "Respondida", recipient: "Ricardo Almeida", company: "Tech Solutions", template: "Urgência — Fim de mês", channel: "WhatsApp", when: "ontem", createdBy: "Ana Silva" },
   { id: "5", status: "Agendada", recipient: "Eduardo Martins", company: "Helix Pharma", template: "Quebra-objeção — Preço", channel: "WhatsApp", when: "em 3 dias", createdBy: "Carla Mendes" },
   { id: "6", status: "Enviada", recipient: "Marina Costa", company: "Inova Digital", template: "Aniversário do contato", channel: "WhatsApp", when: "há 4h", createdBy: "Ana Silva" },
-  { id: "7", status: "Falhou", recipient: "Fernanda Dias", company: "Atlas Mobilidade", template: "Primeiro contato — Saudação", channel: "E-mail", when: "há 2h", createdBy: "Bruno Lima", note: "e-mail inválido" },
+  { id: "7", status: "Falhou", recipient: "Fernanda Dias", company: "Atlas Mobilidade", template: "Primeiro contato — Saudação", channel: "WhatsApp", when: "há 2h", createdBy: "Bruno Lima", note: "e-mail inválido" },
   { id: "8", status: "Cancelada", recipient: "Gustavo Lima", company: "Lima Imóveis", template: "Follow-up sem resposta — 3 dias", channel: "WhatsApp", when: "cancelada ontem", createdBy: "Ana Costa" },
   { id: "9", status: "Agendada", recipient: "Felipe Ribeiro", company: "Quanta Energia", template: "Pós-proposta — Lembrete", channel: "WhatsApp", when: "em 5 dias", createdBy: "Ana Costa" },
   { id: "10", status: "Respondida", recipient: "Bruno Ferreira", company: "Ferreira Consultoria", template: "Follow-up sem resposta — 3 dias", channel: "WhatsApp", when: "há 2 dias", createdBy: "João Pedro" },
