@@ -52,20 +52,15 @@ export function TemplateEditorModal({
 }) {
   const [name, setName] = useState("");
   const [category, setCategory] = useState(cats[0]);
-  const [chans, setChans] = useState<Channel[]>(["WhatsApp"]);
   const [message, setMessage] = useState("");
 
   useEffect(() => {
     if (open) {
       setName(template?.name ?? "");
       setCategory(template?.category ?? cats[0]);
-      setChans(template?.channels ?? ["WhatsApp"]);
       setMessage(template?.message ?? "");
     }
   }, [open, template]);
-
-  const toggle = (c: Channel) =>
-    setChans((p) => (p.includes(c) ? p.filter((x) => x !== c) : [...p, c]));
 
   const insertVar = (v: string) => setMessage((m) => m + " " + v);
 
