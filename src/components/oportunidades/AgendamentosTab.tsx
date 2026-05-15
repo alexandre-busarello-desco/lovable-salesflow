@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { MoreHorizontal, MessageCircle, Calendar as CalIcon, List } from "lucide-react";
+import { MoreHorizontal, MessageCircle, Calendar as CalIcon, List, X, User, Building2, Clock, FileText, Radio, AlertCircle, Send } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
@@ -8,8 +8,15 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetDescription,
+} from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
-import { schedules, statusColors, type ScheduleStatus } from "./data";
+import { schedules, statusColors, type Schedule, type ScheduleStatus } from "./data";
 
 const filters = ["Status", "Responsável", "Template"];
 
