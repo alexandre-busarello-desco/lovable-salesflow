@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { MoreHorizontal, MessageCircle, Calendar as CalIcon, List } from "lucide-react";
+import { MoreHorizontal, MessageCircle, Calendar as CalIcon, List, X, User, Building2, Clock, FileText, Radio, AlertCircle, Send } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
@@ -8,8 +8,15 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetDescription,
+} from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
-import { schedules, statusColors, type ScheduleStatus } from "./data";
+import { schedules, statusColors, type Schedule, type ScheduleStatus } from "./data";
 
 const filters = ["Status", "Responsável", "Template"];
 
@@ -18,6 +25,13 @@ const initials = (n: string) =>
 
 export function AgendamentosTab() {
   const [view, setView] = useState<"lista" | "calendario">("lista");
+  const [selectedSchedule, setSelectedSchedule] = useState<Schedule | null>(null);
+  const [detailsOpen, setDetailsOpen] = useState(false);
+
+  const openDetails = (schedule: Schedule) => {
+    setSelectedSchedule(schedule);
+    setDetailsOpen(true);
+  };
 
   return (
     <div className="space-y-4">
@@ -125,7 +139,7 @@ export function AgendamentosTab() {
                           </button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent>
-                          <DropdownMenuItem onClick={() => toast("Detalhes")}>Ver detalhes</DropdownMenuItem>
+                          <DropdownMenuItem onClick={() => openDetails(s)}>Ver detalhes</DropdownMenuItem>
                           <DropdownMenuItem>Editar</DropdownMenuItem>
                           <DropdownMenuItem>Pausar</DropdownMenuItem>
                           <DropdownMenuItem>Reagendar</DropdownMenuItem>
@@ -143,6 +157,114 @@ export function AgendamentosTab() {
       ) : (
         <CalendarView />
       )}
+
+      <Sheet open={detailsOpen} onOpenChange={setDetailsOpen}>
+        <SheetContent className="w-full sm:max-w-md">
+          {selectedSchedule && (
+            <div className="flex h-full flex-col">
+              <SheetHeader className="space-y-1 pb-4">
+                <SheetTitle className="text-lg">Detalhes do Envio</SheetTitle>
+                <SheetDescription>
+                  Informações completas do agendamento
+                </SheetDescription>
+              </SheetHeader>
+
+              <div className="flex-1 space-y-5 overflow-y-auto py-4">
+                {/* Status */}
+                <div className="flex items-center gap-3">
+                  <span
+                    className={cn(
+                      "inline-flex rounded-full border px-3 py-1 text-xs font-semibold",
+                      statusColors[selectedSchedule.status as ScheduleStatus],
+                    )}
+                  >
+                    {selectedSchedule.status}
+                  </span>
+                </div>
+
+                {/* Destinatário */}
+                <div className="space-y-1">
+                  <label className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                    Destinatário
+                  </label>
+                  <div className="flex items-center gap-3 rounded-lg border border-border bg-muted/40 p-3">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/15 text-sm font-semibold text-primary">
+                      {initials(selectedSchedule.recipient)}
+                    </div>
+                    <div>
+                      <div className="flex items-center gap-2 font-medium text-foreground">
+                        <User className="h-3.5 w-3.5 text-muted-foreground" />
+                        {selectedSchedule.recipient}
+                      </div>
+                      <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                        <Building2 className="h-3.5 w-3.5" />
+                        {selectedSchedule.company}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Template */}
+                <div className="space-y-1">
+                  <label className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                    Template
+                  </label>
+                  <div className="flex items-center gap-2 rounded-lg border border-border bg-muted/40 p-3 text-sm">
+                    <FileText className="h-4 w-4 text-muted-foreground" />
+                    {selectedSchedule.template}
+                  </div>
+                </div>
+
+                {/* Canal */}
+                <div className="space-y-1">
+                  <label className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                    Canal
+                  </label>
+                  <div className="flex items-center gap-2 rounded-lg border border-border bg-muted/40 p-3 text-sm">
+                    <Radio className="h-4 w-4 text-muted-foreground" />
+                    {selectedSchedule.channel}
+                  </div>
+                </div>
+
+                {/* Data/Hora */}
+                <div className="space-y-1">
+                  <label className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                    Envio programado
+                  </label>
+                  <div className="flex items-center gap-2 rounded-lg border border-border bg-muted/40 p-3 text-sm">
+                    <Clock className="h-4 w-4 text-muted-foreground" />
+                    {selectedSchedule.when}
+                  </div>
+                </div>
+
+                {/* Criado por */}
+                <div className="space-y-1">
+                  <label className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                    Criado por
+                  </label>
+                  <div className="flex items-center gap-2 rounded-lg border border-border bg-muted/40 p-3 text-sm">
+                    <Send className="h-4 w-4 text-muted-foreground" />
+                    {selectedSchedule.createdBy}
+                  </div>
+                </div>
+
+                {/* Nota / motivo */}
+                {selectedSchedule.note && (
+                  <div className="space-y-1">
+                    <label className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                      Observação
+                    </label>
+                    <div className="flex items-start gap-2 rounded-lg border border-destructive/20 bg-destructive/5 p-3 text-sm text-destructive">
+                      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                      {selectedSchedule.note}
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+        </SheetContent>
+      </Sheet>
     </div>
   );
 }
