@@ -332,18 +332,20 @@ function FollowUpPage() {
           </div>
         </section>
 
-        {/* RIGHT */}
-        {!infoCollapsed ? (
-          <InfoPanel contact={active} onClose={toggleInfo} onUpdate={updateContact} />
-        ) : (
-          <button
-            onClick={toggleInfo}
-            className="absolute right-8 top-1/2 -translate-y-1/2 z-10 h-10 w-8 rounded-l-lg bg-card border border-border shadow-md flex items-center justify-center hover:bg-muted"
-            title="Mostrar informações"
-          >
-            <PanelRightOpen className="h-4 w-4 text-muted-foreground" />
-          </button>
-        )}
+        {/* RIGHT (apenas em desktop) */}
+        <div className="hidden lg:contents">
+          {!infoCollapsed ? (
+            <InfoPanel contact={active} onClose={toggleInfo} onUpdate={updateContact} />
+          ) : (
+            <button
+              onClick={toggleInfo}
+              className="absolute right-8 top-1/2 -translate-y-1/2 z-10 h-10 w-8 rounded-l-lg bg-card border border-border shadow-md flex items-center justify-center hover:bg-muted"
+              title="Mostrar informações"
+            >
+              <PanelRightOpen className="h-4 w-4 text-muted-foreground" />
+            </button>
+          )}
+        </div>
       </div>
     </div>
   );
