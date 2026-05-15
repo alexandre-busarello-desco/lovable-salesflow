@@ -126,111 +126,86 @@ function ClientesPage() {
         </div>
       </div>
 
-      {/* List */}
+      {/* Mobile sempre cards; desktop respeita o toggle */}
       {view === "table" ? (
-        <div className="overflow-hidden rounded-xl border border-border bg-card shadow-card">
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead className="bg-muted/40 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                <tr>
-                  <th className="px-5 py-3">Cliente</th>
-                  <th className="px-5 py-3">Empresa</th>
-                  <th className="px-5 py-3">Plano</th>
-                  <th className="px-5 py-3">Valor Mensal</th>
-                  <th className="px-5 py-3">Responsável</th>
-                  <th className="px-5 py-3">Status</th>
-                  <th className="px-5 py-3">Último Contato</th>
-                  <th className="px-5 py-3"></th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border">
-                {filtered.map((c) => (
-                  <tr
-                    key={c.id}
-                    onClick={() => openDetails(c)}
-                    className="group cursor-pointer transition-colors hover:bg-muted/40"
-                  >
-                    <td className="px-5 py-3">
-                      <div className="flex items-center gap-3">
-                        <Avatar name={c.name} />
-                        <div className="min-w-0">
-                          <div className="font-medium text-foreground">{c.name}</div>
-                          <div className="truncate text-xs text-muted-foreground">{c.email}</div>
-                        </div>
-                      </div>
-                    </td>
-                    <td className="px-5 py-3 text-foreground">{c.company}</td>
-                    <td className="px-5 py-3 text-foreground">{c.plan}</td>
-                    <td className="px-5 py-3 font-medium text-foreground">{fmtBRL(c.monthly)}</td>
-                    <td className="px-5 py-3 text-foreground">{c.owner}</td>
-                    <td className="px-5 py-3"><StatusPill status={c.status} /></td>
-                    <td className="px-5 py-3 text-muted-foreground">{c.lastContact}</td>
-                    <td className="px-5 py-3" onClick={(e) => e.stopPropagation()}>
-                      <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                          <button
-                            className="rounded-md p-1 text-muted-foreground opacity-0 transition-opacity hover:bg-muted group-hover:opacity-100 data-[state=open]:opacity-100"
-                            aria-label="Abrir menu"
-                          >
-                            <MoreVertical className="h-4 w-4" />
-                          </button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end">
-                          <DropdownMenuItem onSelect={() => openDetails(c)}>
-                            <Eye className="mr-2 h-4 w-4" /> Ver detalhes
-                          </DropdownMenuItem>
-                          <DropdownMenuItem
-                            onSelect={() => navigate({ to: "/clientes/$id", params: { id: c.id } })}
-                          >
-                            Abrir perfil completo
-                          </DropdownMenuItem>
-                        </DropdownMenuContent>
-                      </DropdownMenu>
-                    </td>
+        <>
+          {/* Tabela (apenas md+) */}
+          <div className="hidden overflow-hidden rounded-xl border border-border bg-card shadow-card md:block">
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead className="bg-muted/40 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                  <tr>
+                    <th className="whitespace-nowrap px-5 py-3">Cliente</th>
+                    <th className="whitespace-nowrap px-5 py-3">Empresa</th>
+                    <th className="whitespace-nowrap px-5 py-3">Plano</th>
+                    <th className="whitespace-nowrap px-5 py-3">Valor Mensal</th>
+                    <th className="whitespace-nowrap px-5 py-3">Responsável</th>
+                    <th className="whitespace-nowrap px-5 py-3">Status</th>
+                    <th className="whitespace-nowrap px-5 py-3">Último Contato</th>
+                    <th className="px-5 py-3"></th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody className="divide-y divide-border">
+                  {filtered.map((c) => (
+                    <tr
+                      key={c.id}
+                      onClick={() => openDetails(c)}
+                      className="group cursor-pointer transition-colors hover:bg-muted/40"
+                    >
+                      <td className="px-5 py-3">
+                        <div className="flex items-center gap-3">
+                          <Avatar name={c.name} />
+                          <div className="min-w-0">
+                            <div className="whitespace-nowrap font-medium text-foreground">{c.name}</div>
+                            <div className="truncate text-xs text-muted-foreground">{c.email}</div>
+                          </div>
+                        </div>
+                      </td>
+                      <td className="whitespace-nowrap px-5 py-3 text-foreground">{c.company}</td>
+                      <td className="whitespace-nowrap px-5 py-3 text-foreground">{c.plan}</td>
+                      <td className="whitespace-nowrap px-5 py-3 font-medium text-foreground">{fmtBRL(c.monthly)}</td>
+                      <td className="whitespace-nowrap px-5 py-3 text-foreground">{c.owner}</td>
+                      <td className="whitespace-nowrap px-5 py-3"><StatusPill status={c.status} /></td>
+                      <td className="whitespace-nowrap px-5 py-3 text-muted-foreground">{c.lastContact}</td>
+                      <td className="px-5 py-3" onClick={(e) => e.stopPropagation()}>
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <button
+                              className="rounded-md p-1 text-muted-foreground opacity-0 transition-opacity hover:bg-muted group-hover:opacity-100 data-[state=open]:opacity-100"
+                              aria-label="Abrir menu"
+                            >
+                              <MoreVertical className="h-4 w-4" />
+                            </button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="end">
+                            <DropdownMenuItem onSelect={() => openDetails(c)}>
+                              <Eye className="mr-2 h-4 w-4" /> Ver detalhes
+                            </DropdownMenuItem>
+                            <DropdownMenuItem
+                              onSelect={() => navigate({ to: "/clientes/$id", params: { id: c.id } })}
+                            >
+                              Abrir perfil completo
+                            </DropdownMenuItem>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
-        </div>
+          {/* Cards no mobile (substitui a tabela) */}
+          <div className="grid grid-cols-1 gap-4 md:hidden">
+            {filtered.map((c) => (
+              <ClienteCard key={c.id} c={c} onOpen={openDetails} />
+            ))}
+          </div>
+        </>
       ) : (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           {filtered.map((c) => (
-            <button
-              key={c.id}
-              type="button"
-              onClick={() => openDetails(c)}
-              className="rounded-xl border border-border bg-card p-5 text-left shadow-card transition-all hover:border-primary/40 hover:shadow-md"
-            >
-              <div className="flex items-start gap-3">
-                <Avatar name={c.name} size="lg" />
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="font-semibold text-foreground">{c.name}</div>
-                    <StatusPill status={c.status} />
-                  </div>
-                  <div className="text-sm text-muted-foreground">{c.company}</div>
-                </div>
-              </div>
-              <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
-                <div>
-                  <div className="text-xs text-muted-foreground">Plano</div>
-                  <div className="font-medium text-foreground">{c.plan}</div>
-                </div>
-                <div>
-                  <div className="text-xs text-muted-foreground">Valor</div>
-                  <div className="font-medium text-foreground">{fmtBRL(c.monthly)}</div>
-                </div>
-                <div>
-                  <div className="text-xs text-muted-foreground">Responsável</div>
-                  <div className="font-medium text-foreground">{c.owner}</div>
-                </div>
-                <div>
-                  <div className="text-xs text-muted-foreground">Último contato</div>
-                  <div className="font-medium text-foreground">{c.lastContact}</div>
-                </div>
-              </div>
-            </button>
+            <ClienteCard key={c.id} c={c} onOpen={openDetails} />
           ))}
         </div>
       )}
@@ -317,6 +292,45 @@ function PageBtn({ children, active }: { children: React.ReactNode; active?: boo
         : "border-border bg-card text-foreground hover:bg-muted",
     )}>
       {children}
+    </button>
+  );
+}
+
+function ClienteCard({ c, onOpen }: { c: Cliente; onOpen: (c: Cliente) => void }) {
+  return (
+    <button
+      type="button"
+      onClick={() => onOpen(c)}
+      className="rounded-xl border border-border bg-card p-5 text-left shadow-card transition-all hover:border-primary/40 hover:shadow-md"
+    >
+      <div className="flex items-start gap-3">
+        <Avatar name={c.name} size="lg" />
+        <div className="min-w-0 flex-1">
+          <div className="flex items-center justify-between gap-2">
+            <div className="truncate font-semibold text-foreground">{c.name}</div>
+            <StatusPill status={c.status} />
+          </div>
+          <div className="truncate text-sm text-muted-foreground">{c.company}</div>
+        </div>
+      </div>
+      <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
+        <div className="min-w-0">
+          <div className="text-xs text-muted-foreground">Plano</div>
+          <div className="truncate font-medium text-foreground">{c.plan}</div>
+        </div>
+        <div className="min-w-0">
+          <div className="text-xs text-muted-foreground">Valor</div>
+          <div className="truncate font-medium text-foreground">{fmtBRL(c.monthly)}</div>
+        </div>
+        <div className="min-w-0">
+          <div className="text-xs text-muted-foreground">Responsável</div>
+          <div className="truncate font-medium text-foreground">{c.owner}</div>
+        </div>
+        <div className="min-w-0">
+          <div className="text-xs text-muted-foreground">Último contato</div>
+          <div className="truncate font-medium text-foreground">{c.lastContact}</div>
+        </div>
+      </div>
     </button>
   );
 }

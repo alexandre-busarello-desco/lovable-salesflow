@@ -43,6 +43,7 @@ function FollowUpPage() {
   const [draft, setDraft] = useState("");
   const [status, setStatus] = useState("Online");
   const [statusOpen, setStatusOpen] = useState(false);
+  const [mobileView, setMobileView] = useState<"list" | "chat">("list");
 
   useEffect(() => {
     try {
@@ -105,6 +106,7 @@ function FollowUpPage() {
 
   const handleSelect = (id: string) => {
     setActiveId(id);
+    setMobileView("chat");
     setContacts((prev) => prev.map((c) => (c.id === id ? { ...c, unread: 0 } : c)));
   };
 
@@ -151,7 +153,12 @@ function FollowUpPage() {
       {/* THREE PANELS */}
       <div className="flex flex-1 min-h-0 overflow-hidden rounded-xl border border-border bg-card shadow-card">
         {/* LEFT */}
-        <aside className="flex w-[320px] flex-col border-r border-border bg-card">
+        <aside
+          className={cn(
+            "flex w-full flex-col border-r border-border bg-card lg:w-[320px]",
+            mobileView === "chat" ? "hidden lg:flex" : "flex",
+          )}
+        >
           <div className="flex items-center gap-2 px-4 py-3 border-b border-border">
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -230,10 +237,22 @@ function FollowUpPage() {
         </aside>
 
         {/* CENTER */}
-        <section className="flex flex-1 flex-col min-w-0 bg-[#F0F2F5]">
+        <section
+          className={cn(
+            "flex flex-1 flex-col min-w-0 bg-[#F0F2F5]",
+            mobileView === "list" ? "hidden lg:flex" : "flex",
+          )}
+        >
           {/* Chat header */}
           <div className="flex items-center justify-between px-4 py-3 bg-card border-b border-border">
             <div className="flex items-center gap-3 min-w-0">
+              <button
+                onClick={() => setMobileView("list")}
+                aria-label="Voltar"
+                className="-ml-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-muted lg:hidden"
+              >
+                <ArrowLeft className="h-4 w-4" />
+              </button>
               <div className={cn("h-10 w-10 rounded-full bg-gradient-to-br flex items-center justify-center text-white font-semibold text-sm shrink-0", active.gradient)}>
                 {active.initials}
               </div>
@@ -313,18 +332,20 @@ function FollowUpPage() {
           </div>
         </section>
 
-        {/* RIGHT */}
-        {!infoCollapsed ? (
-          <InfoPanel contact={active} onClose={toggleInfo} onUpdate={updateContact} />
-        ) : (
-          <button
-            onClick={toggleInfo}
-            className="absolute right-8 top-1/2 -translate-y-1/2 z-10 h-10 w-8 rounded-l-lg bg-card border border-border shadow-md flex items-center justify-center hover:bg-muted"
-            title="Mostrar informações"
-          >
-            <PanelRightOpen className="h-4 w-4 text-muted-foreground" />
-          </button>
-        )}
+        {/* RIGHT (apenas em desktop) */}
+        <div className="hidden lg:contents">
+          {!infoCollapsed ? (
+            <InfoPanel contact={active} onClose={toggleInfo} onUpdate={updateContact} />
+          ) : (
+            <button
+              onClick={toggleInfo}
+              className="absolute right-8 top-1/2 -translate-y-1/2 z-10 h-10 w-8 rounded-l-lg bg-card border border-border shadow-md flex items-center justify-center hover:bg-muted"
+              title="Mostrar informações"
+            >
+              <PanelRightOpen className="h-4 w-4 text-muted-foreground" />
+            </button>
+          )}
+        </div>
       </div>
     </div>
   );
