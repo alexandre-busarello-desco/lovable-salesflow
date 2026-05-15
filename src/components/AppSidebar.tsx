@@ -5,7 +5,6 @@ import {
   Users,
   Target,
   MessageCircle,
-  Settings,
   Zap,
   ChevronLeft,
   ChevronRight,
@@ -19,7 +18,6 @@ const items = [
   { to: "/clientes", label: "Clientes", icon: Users },
   { to: "/oportunidades", label: "Oportunidades", icon: Target },
   { to: "/followup", label: "Follow up", icon: MessageCircle },
-  { to: "/configuracoes", label: "Configurações", icon: Settings },
 ] as const;
 
 export function AppSidebar() {
