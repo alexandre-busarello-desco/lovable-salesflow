@@ -1,5 +1,5 @@
 import { useState, useMemo } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import {
   Search, Plus, Users, Star, DollarSign, AlertTriangle,
   LayoutGrid, List, MoreVertical, ChevronLeft, ChevronRight,
