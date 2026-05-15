@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Plus, MoreHorizontal, MessageCircle, Calendar as CalIcon, List } from "lucide-react";
+import { MoreHorizontal, MessageCircle, Calendar as CalIcon, List } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
@@ -16,7 +16,7 @@ const filters = ["Status", "Responsável", "Template"];
 const initials = (n: string) =>
   n.split(" ").slice(0, 2).map((s) => s[0]).join("").toUpperCase();
 
-export function AgendamentosTab({ onNew }: { onNew: () => void }) {
+export function AgendamentosTab() {
   const [view, setView] = useState<"lista" | "calendario">("lista");
 
   return (
@@ -65,10 +65,6 @@ export function AgendamentosTab({ onNew }: { onNew: () => void }) {
               Calendário
             </button>
           </div>
-          <Button onClick={onNew} className="gap-2">
-            <Plus className="h-4 w-4" />
-            Novo Agendamento
-          </Button>
         </div>
       </div>
 
