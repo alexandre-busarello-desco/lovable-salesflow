@@ -5,7 +5,6 @@ import {
   Users,
   Target,
   MessageCircle,
-  BarChart3,
   Settings,
   Zap,
   ChevronLeft,
