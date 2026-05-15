@@ -10,7 +10,6 @@ import {
 
 import appCss from "../styles.css?url";
 import { AppSidebar } from "@/components/AppSidebar";
-import { MobileTopBar } from "@/components/MobileTopBar";
 import { useSidebarCollapsed } from "@/hooks/use-sidebar-collapsed";
 import { Toaster } from "@/components/ui/sonner";
 
@@ -69,6 +68,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "SalesFlow — CRM de Vendas" },
       { name: "description", content: "SalesFlow CRM — gerencie leads, clientes e oportunidades." },
+      { property: "og:title", content: "SalesFlow — CRM de Vendas" },
+      { name: "twitter:title", content: "SalesFlow — CRM de Vendas" },
+      { property: "og:description", content: "SalesFlow CRM — gerencie leads, clientes e oportunidades." },
+      { name: "twitter:description", content: "SalesFlow CRM — gerencie leads, clientes e oportunidades." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/46db042c-a5ff-4abc-b4fd-eca423084ea1/id-preview-9a91f57b--ae5e9e92-2b8f-43cd-a6af-785f6b9a79ad.lovable.app-1778879362498.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/46db042c-a5ff-4abc-b4fd-eca423084ea1/id-preview-9a91f57b--ae5e9e92-2b8f-43cd-a6af-785f6b9a79ad.lovable.app-1778879362498.png" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:type", content: "website" },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -107,12 +114,11 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <div className="min-h-screen bg-background">
         <AppSidebar />
-        <MobileTopBar />
         <main
           className={
             "min-h-screen transition-[margin] duration-300 ease-out " +
-            (collapsed ? "lg:ml-[72px]" : "lg:ml-60") +
-            " p-4 sm:p-6 lg:p-8"
+            (collapsed ? "ml-[72px]" : "ml-60") +
+            " p-6 lg:p-8"
           }
         >
           <Outlet />
