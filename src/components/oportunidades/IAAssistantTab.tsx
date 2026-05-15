@@ -214,14 +214,6 @@ export function IAAssistantTab() {
             {advancedOpen && (
               <div className="space-y-3 border-t border-border p-3">
                 <div>
-                  <Label className="text-[11px]">Modelo</Label>
-                  <select className="mt-1 w-full rounded-md border border-border bg-card p-1.5 text-xs">
-                    <option>GPT-4</option>
-                    <option>Claude</option>
-                    <option>Llama</option>
-                  </select>
-                </div>
-                <div>
                   <Label className="text-[11px]">Webhook n8n URL</Label>
                   <Input
                     value={webhook}
