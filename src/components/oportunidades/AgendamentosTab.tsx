@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Plus, MoreHorizontal, MessageCircle, Calendar as CalIcon, List } from "lucide-react";
+import { MoreHorizontal, MessageCircle, Calendar as CalIcon, List } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
