@@ -139,11 +139,6 @@ export function LeadDrawer({ open, onClose, lead, onSave }: Props) {
                 </span>
               )}
             </div>
-            <div className="flex items-center gap-2">
-              <Button variant="ghost" size="sm" onClick={onClose} className="gap-1">
-                <X className="h-4 w-4" /> Fechar
-              </Button>
-            </div>
           </div>
 
           {/* Body */}
