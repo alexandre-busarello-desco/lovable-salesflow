@@ -106,6 +106,7 @@ function FollowUpPage() {
 
   const handleSelect = (id: string) => {
     setActiveId(id);
+    setMobileView("chat");
     setContacts((prev) => prev.map((c) => (c.id === id ? { ...c, unread: 0 } : c)));
   };
 
