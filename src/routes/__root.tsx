@@ -10,6 +10,7 @@ import {
 
 import appCss from "../styles.css?url";
 import { AppSidebar } from "@/components/AppSidebar";
+import { MobileTopBar } from "@/components/MobileTopBar";
 import { useSidebarCollapsed } from "@/hooks/use-sidebar-collapsed";
 import { Toaster } from "@/components/ui/sonner";
 
@@ -106,11 +107,12 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <div className="min-h-screen bg-background">
         <AppSidebar />
+        <MobileTopBar />
         <main
           className={
             "min-h-screen transition-[margin] duration-300 ease-out " +
-            (collapsed ? "ml-[72px]" : "ml-60") +
-            " p-6 lg:p-8"
+            (collapsed ? "lg:ml-[72px]" : "lg:ml-60") +
+            " p-4 sm:p-6 lg:p-8"
           }
         >
           <Outlet />
