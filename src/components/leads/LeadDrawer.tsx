@@ -140,17 +140,9 @@ export function LeadDrawer({ open, onClose, lead, onSave }: Props) {
               )}
             </div>
             <div className="flex items-center gap-2">
-              <Button variant="outline" size="sm" onClick={onClose}>Cancelar</Button>
-              <Button size="sm" className="gap-1.5" onClick={handleSave}>
-                <Save className="h-3.5 w-3.5" /> Salvar
+              <Button variant="ghost" size="sm" onClick={onClose} className="gap-1">
+                <X className="h-4 w-4" /> Fechar
               </Button>
-              <button
-                onClick={onClose}
-                className="rounded-md p-1 text-muted-foreground hover:bg-muted"
-                aria-label="Fechar"
-              >
-                <X className="h-4 w-4" />
-              </button>
             </div>
           </div>
 
