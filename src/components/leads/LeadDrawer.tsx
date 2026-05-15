@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { X, Save, Plus, Phone, Mail, Calendar, FileText, StickyNote, Building2, Check } from "lucide-react";
+import { Save, Plus, Phone, Mail, Calendar, FileText, StickyNote, Building2, Check } from "lucide-react";
 import { Sheet, SheetContent, SheetOverlay, SheetPortal } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -138,11 +138,6 @@ export function LeadDrawer({ open, onClose, lead, onSave }: Props) {
                   {stageTitle}
                 </span>
               )}
-            </div>
-            <div className="flex items-center gap-2">
-              <Button variant="ghost" size="sm" onClick={onClose} className="gap-1">
-                <X className="h-4 w-4" /> Fechar
-              </Button>
             </div>
           </div>
 
