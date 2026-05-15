@@ -26,7 +26,7 @@ export function BrowserTabs({ tabs, active, onSelect, onClose, onAdd }: Props) {
             key={t.id}
             onClick={() => onSelect(t.id)}
             className={cn(
-              "group relative flex items-center gap-2 rounded-t-lg border border-b-0 px-4 py-2.5 text-sm font-medium transition-colors -mb-px",
+              "group relative flex shrink-0 items-center gap-2 rounded-t-lg border border-b-0 px-4 py-2.5 text-sm font-medium transition-colors -mb-px whitespace-nowrap",
               isActive
                 ? "border-border bg-card text-foreground shadow-sm"
                 : "border-transparent bg-muted/60 text-muted-foreground hover:bg-muted",
