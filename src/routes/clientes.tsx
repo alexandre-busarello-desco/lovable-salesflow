@@ -225,6 +225,12 @@ function ClientesPage() {
           <PageBtn><ChevronRight className="h-4 w-4" /></PageBtn>
         </div>
       </div>
+
+      <NewClienteDrawer
+        open={createOpen}
+        onClose={() => setCreateOpen(false)}
+        onCreate={(c) => setExtras((prev) => [c, ...prev])}
+      />
     </div>
   );
 }
