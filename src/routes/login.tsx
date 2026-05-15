@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Eye, EyeOff, Mail, Lock, User, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -211,11 +211,6 @@ function LoginPage() {
             )}
           </p>
 
-          <p className="text-center text-xs text-muted-foreground">
-            <Link to="/" className="hover:text-foreground">
-              Voltar ao app
-            </Link>
-          </p>
         </div>
       </div>
     </div>
