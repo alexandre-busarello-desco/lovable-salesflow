@@ -80,7 +80,6 @@ export function AgendamentosTab({ onNew }: { onNew: () => void }) {
                 <th className="px-4 py-3 text-left">Status</th>
                 <th className="px-4 py-3 text-left">Destinatário</th>
                 <th className="px-4 py-3 text-left">Template</th>
-                <th className="px-4 py-3 text-left">Canal</th>
                 <th className="px-4 py-3 text-left">Envio</th>
                 <th className="px-4 py-3 text-left">Por</th>
                 <th className="px-4 py-3"></th>
@@ -88,7 +87,6 @@ export function AgendamentosTab({ onNew }: { onNew: () => void }) {
             </thead>
             <tbody>
               {schedules.map((s) => {
-                const Icon = channelIcon(s.channel);
                 return (
                   <tr key={s.id} className="border-t border-border hover:bg-muted/30">
                     <td className="px-4 py-3">
@@ -113,10 +111,10 @@ export function AgendamentosTab({ onNew }: { onNew: () => void }) {
                       </div>
                     </td>
                     <td className="px-4 py-3 font-medium" title={s.template}>
-                      {s.template}
-                    </td>
-                    <td className="px-4 py-3">
-                      <Icon className="h-4 w-4 text-muted-foreground" />
+                      <div className="flex items-center gap-2">
+                        <MessageCircle className="h-3.5 w-3.5 text-muted-foreground" />
+                        <span>{s.template}</span>
+                      </div>
                     </td>
                     <td className="px-4 py-3 text-muted-foreground">
                       {s.when}
