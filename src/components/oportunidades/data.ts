@@ -167,12 +167,12 @@ export interface Automation {
 }
 
 export const automations: Automation[] = [
-  { id: "1", name: "Reengajamento de leads frios", active: true, trigger: "7 dias sem resposta + stage = Novos Contatos", action: "Enviar 'Reengajamento — Lead frio' via E-mail", filters: ["stage: Novos Contatos", "temperatura: frio"], stats: "Executada 64 vezes este mês • 14 respostas (22%)" },
+  { id: "1", name: "Reengajamento de leads frios", active: true, trigger: "7 dias sem resposta + stage = Novos Contatos", action: "Enviar 'Reengajamento — Lead frio' via WhatsApp", filters: ["stage: Novos Contatos", "temperatura: frio"], stats: "Executada 64 vezes este mês • 14 respostas (22%)" },
   { id: "2", name: "Lembrete pós-proposta", active: true, trigger: "3 dias após envio de proposta", action: "Enviar 'Pós-proposta — Lembrete' via WhatsApp", filters: ["stage: Proposta"], stats: "Executada 41 vezes este mês • 21 respostas (51%)" },
   { id: "3", name: "Follow-up rápido", active: true, trigger: "2 dias sem resposta + stage = Avaliação", action: "Enviar 'Follow-up sem resposta — 3 dias' via WhatsApp", filters: ["stage: Avaliação", "temperatura: morno/quente"], stats: "Executada 87 vezes este mês • 38 respostas (44%)" },
   { id: "4", name: "Aniversário automático", active: true, trigger: "Data de aniversário do contato", action: "Enviar 'Aniversário do contato' via WhatsApp", filters: ["todos os contatos"], stats: "Executada 12 vezes este mês • 9 respostas (75%)" },
-  { id: "5", name: "Urgência fim de mês", active: false, trigger: "Dia 25 do mês + stage = Negociação", action: "Enviar 'Urgência — Fim de mês' via WhatsApp + E-mail", filters: ["stage: Negociação"], stats: "Inativa" },
-  { id: "6", name: "Pós-fechamento", active: true, trigger: "Deal marcado como Ganho", action: "Enviar template de boas-vindas via E-mail", filters: ["deal: Ganho"], stats: "Executada 8 vezes este mês" },
+  { id: "5", name: "Urgência fim de mês", active: false, trigger: "Dia 25 do mês + stage = Negociação", action: "Enviar 'Urgência — Fim de mês' via WhatsApp", filters: ["stage: Negociação"], stats: "Inativa" },
+  { id: "6", name: "Pós-fechamento", active: true, trigger: "Deal marcado como Ganho", action: "Enviar template de boas-vindas via WhatsApp", filters: ["deal: Ganho"], stats: "Executada 8 vezes este mês" },
 ];
 
 export type Temperature = "Quente" | "Morno" | "Frio";
