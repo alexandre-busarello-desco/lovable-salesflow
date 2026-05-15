@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Save, Plus, Phone, Mail, Calendar, FileText, StickyNote, Building2, Check } from "lucide-react";
-import { Sheet, SheetContent, SheetOverlay, SheetPortal } from "@/components/ui/sheet";
+import { Sheet, SheetContent } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -118,9 +118,7 @@ export function LeadDrawer({ open, onClose, lead, onSave }: Props) {
 
   return (
     <Sheet open={open} onOpenChange={(o) => !o && onClose()}>
-      <SheetPortal>
-        <SheetOverlay />
-        <SheetContent
+      <SheetContent
           side="right"
           className="flex w-full flex-col gap-0 p-0 sm:max-w-[520px]"
         >
@@ -332,7 +330,6 @@ export function LeadDrawer({ open, onClose, lead, onSave }: Props) {
             </Button>
           </div>
         </SheetContent>
-      </SheetPortal>
     </Sheet>
   );
 }
