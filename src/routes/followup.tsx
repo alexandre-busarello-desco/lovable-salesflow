@@ -153,7 +153,12 @@ function FollowUpPage() {
       {/* THREE PANELS */}
       <div className="flex flex-1 min-h-0 overflow-hidden rounded-xl border border-border bg-card shadow-card">
         {/* LEFT */}
-        <aside className="flex w-[320px] flex-col border-r border-border bg-card">
+        <aside
+          className={cn(
+            "flex w-full flex-col border-r border-border bg-card lg:w-[320px]",
+            mobileView === "chat" ? "hidden lg:flex" : "flex",
+          )}
+        >
           <div className="flex items-center gap-2 px-4 py-3 border-b border-border">
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
