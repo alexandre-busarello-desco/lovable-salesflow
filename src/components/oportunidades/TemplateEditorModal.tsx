@@ -19,7 +19,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
-import type { Channel, Template } from "./data";
+import type { Template } from "./data";
 
 const cats = ["Aquecimento", "Follow-up", "Reengajamento", "Negociação", "Proposta", "Pós-venda", "Datas especiais"];
 const variables = ["{nome}", "{empresa}", "{cargo}", "{vendedor}", "{valor_negocio}", "{setor}", "{dias_sem_contato}", "{dias_envio_proposta}", "{desconto}", "{assunto}", "{solucao}"];
