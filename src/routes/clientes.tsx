@@ -65,7 +65,7 @@ function ClientesPage() {
             Gerencie todos os seus clientes em um só lugar
           </p>
         </div>
-        <Button className="gap-2">
+        <Button className="gap-2" onClick={() => setCreateOpen(true)}>
           <Plus className="h-4 w-4" />
           Novo Cliente
         </Button>
