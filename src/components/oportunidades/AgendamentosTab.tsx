@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Plus, MoreHorizontal, MessageCircle, Mail, Smartphone, Calendar as CalIcon, List } from "lucide-react";
+import { Plus, MoreHorizontal, MessageCircle, Calendar as CalIcon, List } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
@@ -9,12 +9,9 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
-import { schedules, statusColors, type Channel, type ScheduleStatus } from "./data";
+import { schedules, statusColors, type ScheduleStatus } from "./data";
 
-const filters = ["Status", "Canal", "Responsável", "Template"];
-
-const channelIcon = (c: Channel) =>
-  c === "WhatsApp" ? MessageCircle : c === "E-mail" ? Mail : Smartphone;
+const filters = ["Status", "Responsável", "Template"];
 
 const initials = (n: string) =>
   n.split(" ").slice(0, 2).map((s) => s[0]).join("").toUpperCase();
