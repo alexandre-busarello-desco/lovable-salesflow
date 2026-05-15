@@ -118,9 +118,7 @@ export function LeadDrawer({ open, onClose, lead, onSave }: Props) {
 
   return (
     <Sheet open={open} onOpenChange={(o) => !o && onClose()}>
-      <SheetPortal>
-        <SheetOverlay />
-        <SheetContent
+      <SheetContent
           side="right"
           className="flex w-full flex-col gap-0 p-0 sm:max-w-[520px]"
         >
