@@ -169,8 +169,8 @@ function OportunidadesPage() {
 
         <div className="rounded-b-xl rounded-tr-xl border border-t-0 border-border bg-background p-5">
           {active === "templates" && <TemplatesTab onOpen={openEditor} />}
+          {active === "agendar" && <AgendarEnvioTab onScheduled={() => setActive("agendamentos")} />}
           {active === "agendamentos" && <AgendamentosTab />}
-          {active === "automacoes" && <AutomacoesTab onNew={() => setAutoOpen(true)} />}
           {active === "ia" && <IAAssistantTab />}
         </div>
       </div>
@@ -180,8 +180,6 @@ function OportunidadesPage() {
         onClose={() => setEditorOpen(false)}
         template={editing}
       />
-      <NovoAgendamentoModal open={agOpen} onClose={() => setAgOpen(false)} />
-      <NovaAutomacaoModal open={autoOpen} onClose={() => setAutoOpen(false)} />
     </div>
   );
 }
