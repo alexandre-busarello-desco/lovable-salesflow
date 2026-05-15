@@ -7,7 +7,7 @@ export type Category =
   | "Pós-venda"
   | "Datas especiais";
 
-export type Channel = "WhatsApp" | "E-mail" | "SMS";
+export type Channel = "WhatsApp";
 
 export interface Template {
   id: string;
