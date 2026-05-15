@@ -211,11 +211,6 @@ function LoginPage() {
             )}
           </p>
 
-          <p className="text-center text-xs text-muted-foreground">
-            <Link to="/" className="hover:text-foreground">
-              Voltar ao app
-            </Link>
-          </p>
         </div>
       </div>
     </div>
