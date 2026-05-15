@@ -9,9 +9,10 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import {
-  clientes, initials, statusLabel, statusClasses, fmtBRL,
-  type ClienteStatus,
+  clientes as initialClientes, initials, statusLabel, statusClasses, fmtBRL,
+  type ClienteStatus, type Cliente,
 } from "@/components/clientes/data";
+import { NewClienteDrawer } from "@/components/clientes/NewClienteDrawer";
 
 export const Route = createFileRoute("/clientes")({
   head: () => ({
@@ -31,6 +32,9 @@ function ClientesPage() {
   const [owner, setOwner] = useState("Todos");
   const [sort, setSort] = useState("Mais recente");
   const [view, setView] = useState<View>("table");
+  const [createOpen, setCreateOpen] = useState(false);
+  const [extras, setExtras] = useState<Cliente[]>([]);
+  const clientes = useMemo(() => [...extras, ...initialClientes], [extras]);
 
   const filtered = useMemo(() => {
     let list = clientes.filter((c) => {
@@ -49,7 +53,7 @@ function ClientesPage() {
     if (sort === "Nome") list = [...list].sort((a, b) => a.name.localeCompare(b.name));
     else if (sort === "Valor investido") list = [...list].sort((a, b) => b.monthly - a.monthly);
     return list;
-  }, [query, status, owner, sort]);
+  }, [query, status, owner, sort, clientes]);
 
   return (
     <div className="space-y-6">
@@ -61,7 +65,7 @@ function ClientesPage() {
             Gerencie todos os seus clientes em um só lugar
           </p>
         </div>
-        <Button className="gap-2">
+        <Button className="gap-2" onClick={() => setCreateOpen(true)}>
           <Plus className="h-4 w-4" />
           Novo Cliente
         </Button>
@@ -221,6 +225,12 @@ function ClientesPage() {
           <PageBtn><ChevronRight className="h-4 w-4" /></PageBtn>
         </div>
       </div>
+
+      <NewClienteDrawer
+        open={createOpen}
+        onClose={() => setCreateOpen(false)}
+        onCreate={(c) => setExtras((prev) => [c, ...prev])}
+      />
     </div>
   );
 }
