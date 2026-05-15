@@ -36,10 +36,11 @@ const initials = (n: string) =>
   n.split(" ").slice(0, 2).map((s) => s[0]).join("").toUpperCase();
 
 export function IAAssistantTab() {
-  const [mode, setMode] = useState<"unico" | "multiplos" | "perfil">("multiplos");
+  const [mode, setMode] = useState<"unico" | "grupo" | "todos">("todos");
+  const [selectedClient, setSelectedClient] = useState("");
+  const [selectedGroup, setSelectedGroup] = useState("Stage: Avaliação");
   const [objective, setObjective] = useState("reengajar");
   const [tone, setTone] = useState("Amigável");
-  const [channel, setChannel] = useState("WhatsApp");
   const [advancedOpen, setAdvancedOpen] = useState(false);
   const [historyOpen, setHistoryOpen] = useState(false);
   const [loading, setLoading] = useState(false);
