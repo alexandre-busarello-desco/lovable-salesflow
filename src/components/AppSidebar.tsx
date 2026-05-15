@@ -20,7 +20,6 @@ const items = [
   { to: "/clientes", label: "Clientes", icon: Users },
   { to: "/oportunidades", label: "Oportunidades", icon: Target },
   { to: "/followup", label: "Follow up", icon: MessageCircle },
-  { to: "/relatorios", label: "Relatórios", icon: BarChart3 },
   { to: "/configuracoes", label: "Configurações", icon: Settings },
 ] as const;
 
