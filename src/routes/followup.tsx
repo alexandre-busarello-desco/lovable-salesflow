@@ -237,10 +237,22 @@ function FollowUpPage() {
         </aside>
 
         {/* CENTER */}
-        <section className="flex flex-1 flex-col min-w-0 bg-[#F0F2F5]">
+        <section
+          className={cn(
+            "flex flex-1 flex-col min-w-0 bg-[#F0F2F5]",
+            mobileView === "list" ? "hidden lg:flex" : "flex",
+          )}
+        >
           {/* Chat header */}
           <div className="flex items-center justify-between px-4 py-3 bg-card border-b border-border">
             <div className="flex items-center gap-3 min-w-0">
+              <button
+                onClick={() => setMobileView("list")}
+                aria-label="Voltar"
+                className="-ml-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-muted lg:hidden"
+              >
+                <ArrowLeft className="h-4 w-4" />
+              </button>
               <div className={cn("h-10 w-10 rounded-full bg-gradient-to-br flex items-center justify-center text-white font-semibold text-sm shrink-0", active.gradient)}>
                 {active.initials}
               </div>
