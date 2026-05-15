@@ -16,7 +16,7 @@ const filters = ["Status", "Responsável", "Template"];
 const initials = (n: string) =>
   n.split(" ").slice(0, 2).map((s) => s[0]).join("").toUpperCase();
 
-export function AgendamentosTab({ onNew }: { onNew: () => void }) {
+export function AgendamentosTab() {
   const [view, setView] = useState<"lista" | "calendario">("lista");
 
   return (
