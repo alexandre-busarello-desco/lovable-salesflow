@@ -295,3 +295,42 @@ function PageBtn({ children, active }: { children: React.ReactNode; active?: boo
     </button>
   );
 }
+
+function ClienteCard({ c, onOpen }: { c: Cliente; onOpen: (c: Cliente) => void }) {
+  return (
+    <button
+      type="button"
+      onClick={() => onOpen(c)}
+      className="rounded-xl border border-border bg-card p-5 text-left shadow-card transition-all hover:border-primary/40 hover:shadow-md"
+    >
+      <div className="flex items-start gap-3">
+        <Avatar name={c.name} size="lg" />
+        <div className="min-w-0 flex-1">
+          <div className="flex items-center justify-between gap-2">
+            <div className="truncate font-semibold text-foreground">{c.name}</div>
+            <StatusPill status={c.status} />
+          </div>
+          <div className="truncate text-sm text-muted-foreground">{c.company}</div>
+        </div>
+      </div>
+      <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
+        <div className="min-w-0">
+          <div className="text-xs text-muted-foreground">Plano</div>
+          <div className="truncate font-medium text-foreground">{c.plan}</div>
+        </div>
+        <div className="min-w-0">
+          <div className="text-xs text-muted-foreground">Valor</div>
+          <div className="truncate font-medium text-foreground">{fmtBRL(c.monthly)}</div>
+        </div>
+        <div className="min-w-0">
+          <div className="text-xs text-muted-foreground">Responsável</div>
+          <div className="truncate font-medium text-foreground">{c.owner}</div>
+        </div>
+        <div className="min-w-0">
+          <div className="text-xs text-muted-foreground">Último contato</div>
+          <div className="truncate font-medium text-foreground">{c.lastContact}</div>
+        </div>
+      </div>
+    </button>
+  );
+}
