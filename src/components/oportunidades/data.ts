@@ -7,7 +7,7 @@ export type Category =
   | "Pós-venda"
   | "Datas especiais";
 
-export type Channel = "WhatsApp" | "E-mail" | "SMS";
+export type Channel = "WhatsApp";
 
 export interface Template {
   id: string;
@@ -35,7 +35,7 @@ export const templates: Template[] = [
     id: "1",
     name: "Primeiro contato — Saudação",
     category: "Aquecimento",
-    channels: ["WhatsApp", "E-mail"],
+    channels: ["WhatsApp"],
     message:
       "Olá {nome}! Tudo bem? Sou {vendedor} da SalesFlow. Vi que {empresa} atua no setor de {setor} e gostaria de entender melhor seus desafios. Tem 15 minutos para uma conversa rápida esta semana?",
     variables: ["{nome}", "{vendedor}", "{empresa}", "{setor}"],
@@ -57,7 +57,7 @@ export const templates: Template[] = [
     id: "3",
     name: "Reengajamento — Lead frio",
     category: "Reengajamento",
-    channels: ["E-mail"],
+    channels: ["WhatsApp"],
     message:
       "Olá {nome}, faz um tempo que não conversamos. Sei que {empresa} estava avaliando {solucao} — ainda faz sentido para o momento atual? Posso compartilhar novidades que podem te interessar.",
     variables: ["{nome}", "{empresa}", "{solucao}"],
@@ -90,7 +90,7 @@ export const templates: Template[] = [
     id: "6",
     name: "Urgência — Fim de mês",
     category: "Negociação",
-    channels: ["WhatsApp", "E-mail"],
+    channels: ["WhatsApp"],
     message:
       "{nome}, abrimos uma condição especial até o final do mês para fechamentos: {desconto}% adicional. Vale conversarmos hoje?",
     variables: ["{nome}", "{desconto}"],
@@ -112,7 +112,7 @@ export const templates: Template[] = [
     id: "8",
     name: "Aniversário de cliente — 1 ano",
     category: "Pós-venda",
-    channels: ["E-mail"],
+    channels: ["WhatsApp"],
     message:
       "{nome}, hoje completa 1 ano que {empresa} confia na SalesFlow! 🥳 Obrigado pela parceria — temos uma surpresa para você.",
     variables: ["{nome}", "{empresa}"],
@@ -146,11 +146,11 @@ export const statusColors: Record<ScheduleStatus, string> = {
 export const schedules: Schedule[] = [
   { id: "1", status: "Agendada", recipient: "Juliana Pires", company: "Boreal Foods", template: "Follow-up sem resposta — 3 dias", channel: "WhatsApp", when: "amanhã 09:00", createdBy: "Ana Costa" },
   { id: "2", status: "Agendada", recipient: "Patrícia Souza", company: "Vortex Logística", template: "Pós-proposta — Lembrete", channel: "WhatsApp", when: "em 2 dias", createdBy: "Bruno Lima" },
-  { id: "3", status: "Enviada", recipient: "Camila Rocha", company: "Skyline Ventures", template: "Reengajamento — Lead frio", channel: "E-mail", when: "há 1h", createdBy: "Carla Mendes" },
+  { id: "3", status: "Enviada", recipient: "Camila Rocha", company: "Skyline Ventures", template: "Reengajamento — Lead frio", channel: "WhatsApp", when: "há 1h", createdBy: "Carla Mendes" },
   { id: "4", status: "Respondida", recipient: "Ricardo Almeida", company: "Tech Solutions", template: "Urgência — Fim de mês", channel: "WhatsApp", when: "ontem", createdBy: "Ana Silva" },
   { id: "5", status: "Agendada", recipient: "Eduardo Martins", company: "Helix Pharma", template: "Quebra-objeção — Preço", channel: "WhatsApp", when: "em 3 dias", createdBy: "Carla Mendes" },
   { id: "6", status: "Enviada", recipient: "Marina Costa", company: "Inova Digital", template: "Aniversário do contato", channel: "WhatsApp", when: "há 4h", createdBy: "Ana Silva" },
-  { id: "7", status: "Falhou", recipient: "Fernanda Dias", company: "Atlas Mobilidade", template: "Primeiro contato — Saudação", channel: "E-mail", when: "há 2h", createdBy: "Bruno Lima", note: "e-mail inválido" },
+  { id: "7", status: "Falhou", recipient: "Fernanda Dias", company: "Atlas Mobilidade", template: "Primeiro contato — Saudação", channel: "WhatsApp", when: "há 2h", createdBy: "Bruno Lima", note: "e-mail inválido" },
   { id: "8", status: "Cancelada", recipient: "Gustavo Lima", company: "Lima Imóveis", template: "Follow-up sem resposta — 3 dias", channel: "WhatsApp", when: "cancelada ontem", createdBy: "Ana Costa" },
   { id: "9", status: "Agendada", recipient: "Felipe Ribeiro", company: "Quanta Energia", template: "Pós-proposta — Lembrete", channel: "WhatsApp", when: "em 5 dias", createdBy: "Ana Costa" },
   { id: "10", status: "Respondida", recipient: "Bruno Ferreira", company: "Ferreira Consultoria", template: "Follow-up sem resposta — 3 dias", channel: "WhatsApp", when: "há 2 dias", createdBy: "João Pedro" },
@@ -167,12 +167,12 @@ export interface Automation {
 }
 
 export const automations: Automation[] = [
-  { id: "1", name: "Reengajamento de leads frios", active: true, trigger: "7 dias sem resposta + stage = Novos Contatos", action: "Enviar 'Reengajamento — Lead frio' via E-mail", filters: ["stage: Novos Contatos", "temperatura: frio"], stats: "Executada 64 vezes este mês • 14 respostas (22%)" },
+  { id: "1", name: "Reengajamento de leads frios", active: true, trigger: "7 dias sem resposta + stage = Novos Contatos", action: "Enviar 'Reengajamento — Lead frio' via WhatsApp", filters: ["stage: Novos Contatos", "temperatura: frio"], stats: "Executada 64 vezes este mês • 14 respostas (22%)" },
   { id: "2", name: "Lembrete pós-proposta", active: true, trigger: "3 dias após envio de proposta", action: "Enviar 'Pós-proposta — Lembrete' via WhatsApp", filters: ["stage: Proposta"], stats: "Executada 41 vezes este mês • 21 respostas (51%)" },
   { id: "3", name: "Follow-up rápido", active: true, trigger: "2 dias sem resposta + stage = Avaliação", action: "Enviar 'Follow-up sem resposta — 3 dias' via WhatsApp", filters: ["stage: Avaliação", "temperatura: morno/quente"], stats: "Executada 87 vezes este mês • 38 respostas (44%)" },
   { id: "4", name: "Aniversário automático", active: true, trigger: "Data de aniversário do contato", action: "Enviar 'Aniversário do contato' via WhatsApp", filters: ["todos os contatos"], stats: "Executada 12 vezes este mês • 9 respostas (75%)" },
-  { id: "5", name: "Urgência fim de mês", active: false, trigger: "Dia 25 do mês + stage = Negociação", action: "Enviar 'Urgência — Fim de mês' via WhatsApp + E-mail", filters: ["stage: Negociação"], stats: "Inativa" },
-  { id: "6", name: "Pós-fechamento", active: true, trigger: "Deal marcado como Ganho", action: "Enviar template de boas-vindas via E-mail", filters: ["deal: Ganho"], stats: "Executada 8 vezes este mês" },
+  { id: "5", name: "Urgência fim de mês", active: false, trigger: "Dia 25 do mês + stage = Negociação", action: "Enviar 'Urgência — Fim de mês' via WhatsApp", filters: ["stage: Negociação"], stats: "Inativa" },
+  { id: "6", name: "Pós-fechamento", active: true, trigger: "Deal marcado como Ganho", action: "Enviar template de boas-vindas via WhatsApp", filters: ["deal: Ganho"], stats: "Executada 8 vezes este mês" },
 ];
 
 export type Temperature = "Quente" | "Morno" | "Frio";

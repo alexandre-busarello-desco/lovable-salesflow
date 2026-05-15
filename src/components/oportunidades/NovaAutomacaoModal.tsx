@@ -32,15 +32,36 @@ export function NovaAutomacaoModal({
   onClose: () => void;
 }) {
   const [step, setStep] = useState(0);
+  const [trigger, setTrigger] = useState(triggers[0]);
+  const [selectedFilters, setSelectedFilters] = useState<string[]>([]);
+  const [template, setTemplate] = useState("");
+  const [delay, setDelay] = useState("");
+  const [maxSends, setMaxSends] = useState(3);
+  const [pauseOnReply, setPauseOnReply] = useState(true);
+  const [name, setName] = useState("");
+
+  const reset = () => {
+    setStep(0);
+    setTrigger(triggers[0]);
+    setSelectedFilters([]);
+    setTemplate("");
+    setDelay("");
+    setMaxSends(3);
+    setPauseOnReply(true);
+    setName("");
+  };
 
   const next = () => {
     if (step < steps.length - 1) setStep(step + 1);
     else {
       toast.success("Automação criada com sucesso!");
       onClose();
-      setStep(0);
+      reset();
     }
   };
+
+  const toggleFilter = (f: string) =>
+    setSelectedFilters((p) => (p.includes(f) ? p.filter((x) => x !== f) : [...p, f]));
 
   return (
     <Dialog
@@ -48,7 +69,7 @@ export function NovaAutomacaoModal({
       onOpenChange={(o) => {
         if (!o) {
           onClose();
-          setStep(0);
+          reset();
         }
       }}
     >
@@ -81,12 +102,17 @@ export function NovaAutomacaoModal({
             <div className="space-y-2">
               <Label>Quando esta automação deve disparar?</Label>
               <div className="space-y-2">
-                {triggers.map((t, idx) => (
+                {triggers.map((t) => (
                   <label
                     key={t}
                     className="flex cursor-pointer items-center gap-3 rounded-lg border border-border p-3 hover:bg-muted/40"
                   >
-                    <input type="radio" name="trigger" defaultChecked={idx === 0} />
+                    <input
+                      type="radio"
+                      name="trigger"
+                      checked={trigger === t}
+                      onChange={() => setTrigger(t)}
+                    />
                     <span className="text-sm">{t}</span>
                   </label>
                 ))}
@@ -96,36 +122,49 @@ export function NovaAutomacaoModal({
           {step === 1 && (
             <div className="space-y-3">
               <Label>Filtros (opcionais)</Label>
-              {["Stage", "Temperatura", "Valor estimado", "Responsável", "Tag"].map((f) => (
-                <div key={f} className="flex items-center justify-between rounded-lg border border-border p-3">
-                  <span className="text-sm">{f}</span>
-                  <Button variant="outline" size="sm" className="text-xs">Adicionar</Button>
-                </div>
-              ))}
+              {["Stage", "Temperatura", "Valor estimado", "Responsável", "Tag"].map((f) => {
+                const active = selectedFilters.includes(f);
+                return (
+                  <div key={f} className="flex items-center justify-between rounded-lg border border-border p-3">
+                    <span className="text-sm">{f}</span>
+                    <Button
+                      variant={active ? "default" : "outline"}
+                      size="sm"
+                      className="text-xs"
+                      onClick={() => toggleFilter(f)}
+                    >
+                      {active ? "Adicionado" : "Adicionar"}
+                    </Button>
+                  </div>
+                );
+              })}
             </div>
           )}
           {step === 2 && (
             <div className="space-y-3">
               <div>
                 <Label>Selecionar template</Label>
-                <Input placeholder="Buscar template..." className="mt-1.5" />
+                <Input
+                  value={template}
+                  onChange={(e) => setTemplate(e.target.value)}
+                  placeholder="Buscar template..."
+                  className="mt-1.5"
+                />
               </div>
               <div>
                 <Label>Canal de envio</Label>
-                <div className="mt-1.5 flex gap-2">
-                  {["WhatsApp", "E-mail", "SMS"].map((c) => (
-                    <button
-                      key={c}
-                      className="rounded-md border border-border bg-card px-3 py-1.5 text-sm hover:bg-accent"
-                    >
-                      {c}
-                    </button>
-                  ))}
+                <div className="mt-1.5 inline-flex items-center gap-1.5 rounded-md border border-primary bg-primary/10 px-3 py-1.5 text-sm text-primary">
+                  WhatsApp
                 </div>
               </div>
               <div>
                 <Label>Atraso opcional</Label>
-                <Input placeholder="ex: enviar às 09:00" className="mt-1.5" />
+                <Input
+                  value={delay}
+                  onChange={(e) => setDelay(e.target.value)}
+                  placeholder="ex: enviar às 09:00"
+                  className="mt-1.5"
+                />
               </div>
             </div>
           )}
@@ -133,17 +172,31 @@ export function NovaAutomacaoModal({
             <div className="space-y-3">
               <div>
                 <Label>Máximo de envios por lead</Label>
-                <Input type="number" defaultValue={3} className="mt-1.5" />
+                <Input
+                  type="number"
+                  value={maxSends}
+                  onChange={(e) => setMaxSends(Number(e.target.value))}
+                  className="mt-1.5"
+                />
               </div>
               <label className="flex items-center gap-2 text-sm">
-                <input type="checkbox" defaultChecked /> Pausar automação se o lead responder
+                <input
+                  type="checkbox"
+                  checked={pauseOnReply}
+                  onChange={(e) => setPauseOnReply(e.target.checked)}
+                />{" "}
+                Pausar automação se o lead responder
               </label>
             </div>
           )}
           {step === 4 && (
             <div className="space-y-3">
               <Label>Nome da automação</Label>
-              <Input placeholder="ex: Reengajamento de leads frios" />
+              <Input
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="ex: Reengajamento de leads frios"
+              />
             </div>
           )}
         </div>

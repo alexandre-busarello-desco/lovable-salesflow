@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Search, Plus, MoreHorizontal, MessageCircle, Mail, Smartphone } from "lucide-react";
+import { Search, Plus, MoreHorizontal, MessageCircle } from "lucide-react";
 import { toast } from "sonner";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -8,7 +8,6 @@ import {
   templates as allTemplates,
   categoryColors,
   type Category,
-  type Channel,
   type Template,
 } from "./data";
 
@@ -22,22 +21,16 @@ const categories: ("Todas" | Category)[] = [
   "Pós-venda",
   "Datas especiais",
 ];
-const channels: Channel[] = ["WhatsApp", "E-mail", "SMS"];
 const sortOptions = ["Mais usado", "Mais recente", "Maior taxa de resposta"] as const;
-
-const channelIcon = (c: Channel) =>
-  c === "WhatsApp" ? MessageCircle : c === "E-mail" ? Mail : Smartphone;
 
 export function TemplatesTab({ onOpen }: { onOpen: (t?: Template) => void }) {
   const [query, setQuery] = useState("");
   const [cat, setCat] = useState<"Todas" | Category>("Todas");
-  const [chans, setChans] = useState<Channel[]>([]);
   const [sort, setSort] = useState<(typeof sortOptions)[number]>("Mais usado");
 
   const filtered = useMemo(() => {
     let list = allTemplates.filter((t) => {
       if (cat !== "Todas" && t.category !== cat) return false;
-      if (chans.length && !chans.some((c) => t.channels.includes(c))) return false;
       if (query && !t.name.toLowerCase().includes(query.toLowerCase())) return false;
       return true;
     });
@@ -45,10 +38,7 @@ export function TemplatesTab({ onOpen }: { onOpen: (t?: Template) => void }) {
     if (sort === "Maior taxa de resposta")
       list = [...list].sort((a, b) => b.responseRate - a.responseRate);
     return list;
-  }, [query, cat, chans, sort]);
-
-  const toggleChan = (c: Channel) =>
-    setChans((p) => (p.includes(c) ? p.filter((x) => x !== c) : [...p, c]));
+  }, [query, cat, sort]);
 
   return (
     <div className="flex flex-col gap-6 lg:flex-row">
@@ -77,28 +67,6 @@ export function TemplatesTab({ onOpen }: { onOpen: (t?: Template) => void }) {
                   cat === c
                     ? "bg-primary text-primary-foreground"
                     : "bg-muted text-muted-foreground hover:bg-accent hover:text-accent-foreground",
-                )}
-              >
-                {c}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="mt-5">
-          <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-            Canal
-          </h4>
-          <div className="flex flex-wrap gap-1.5">
-            {channels.map((c) => (
-              <button
-                key={c}
-                onClick={() => toggleChan(c)}
-                className={cn(
-                  "rounded-full px-2.5 py-1 text-xs font-medium transition-colors",
-                  chans.includes(c)
-                    ? "bg-primary text-primary-foreground"
-                    : "bg-muted text-muted-foreground hover:bg-accent",
                 )}
               >
                 {c}
@@ -160,11 +128,9 @@ export function TemplatesTab({ onOpen }: { onOpen: (t?: Template) => void }) {
                 </span>
               </div>
 
-              <div className="mt-2 flex items-center gap-2 text-muted-foreground">
-                {t.channels.map((c) => {
-                  const Icon = channelIcon(c);
-                  return <Icon key={c} className="h-3.5 w-3.5" />;
-                })}
+              <div className="mt-2 flex items-center gap-1.5 text-xs text-muted-foreground">
+                <MessageCircle className="h-3.5 w-3.5" />
+                WhatsApp
               </div>
 
               <div className="mt-3 line-clamp-3 rounded-lg bg-muted/70 p-3 text-xs text-muted-foreground">

@@ -19,7 +19,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
-import type { Channel, Template } from "./data";
+import type { Template } from "./data";
 
 const cats = ["Aquecimento", "Follow-up", "Reengajamento", "Negociação", "Proposta", "Pós-venda", "Datas especiais"];
 const variables = ["{nome}", "{empresa}", "{cargo}", "{vendedor}", "{valor_negocio}", "{setor}", "{dias_sem_contato}", "{dias_envio_proposta}", "{desconto}", "{assunto}", "{solucao}"];
@@ -52,20 +52,15 @@ export function TemplateEditorModal({
 }) {
   const [name, setName] = useState("");
   const [category, setCategory] = useState(cats[0]);
-  const [chans, setChans] = useState<Channel[]>(["WhatsApp"]);
   const [message, setMessage] = useState("");
 
   useEffect(() => {
     if (open) {
       setName(template?.name ?? "");
       setCategory(template?.category ?? cats[0]);
-      setChans(template?.channels ?? ["WhatsApp"]);
       setMessage(template?.message ?? "");
     }
   }, [open, template]);
-
-  const toggle = (c: Channel) =>
-    setChans((p) => (p.includes(c) ? p.filter((x) => x !== c) : [...p, c]));
 
   const insertVar = (v: string) => setMessage((m) => m + " " + v);
 
@@ -108,23 +103,9 @@ export function TemplateEditorModal({
             </div>
 
             <div>
-              <Label>Canais</Label>
-              <div className="mt-1.5 flex gap-2">
-                {(["WhatsApp", "E-mail", "SMS"] as Channel[]).map((c) => (
-                  <button
-                    key={c}
-                    type="button"
-                    onClick={() => toggle(c)}
-                    className={cn(
-                      "rounded-md border px-3 py-1.5 text-sm",
-                      chans.includes(c)
-                        ? "border-primary bg-primary/10 text-primary"
-                        : "border-border bg-card text-muted-foreground",
-                    )}
-                  >
-                    {c}
-                  </button>
-                ))}
+              <Label>Canal</Label>
+              <div className="mt-1.5 inline-flex items-center gap-1.5 rounded-md border border-primary bg-primary/10 px-3 py-1.5 text-sm text-primary">
+                WhatsApp
               </div>
             </div>
 

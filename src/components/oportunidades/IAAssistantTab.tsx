@@ -36,10 +36,11 @@ const initials = (n: string) =>
   n.split(" ").slice(0, 2).map((s) => s[0]).join("").toUpperCase();
 
 export function IAAssistantTab() {
-  const [mode, setMode] = useState<"unico" | "multiplos" | "perfil">("multiplos");
+  const [mode, setMode] = useState<"unico" | "grupo" | "todos">("todos");
+  const [selectedClient, setSelectedClient] = useState("");
+  const [selectedGroup, setSelectedGroup] = useState("Stage: Avaliação");
   const [objective, setObjective] = useState("reengajar");
   const [tone, setTone] = useState("Amigável");
-  const [channel, setChannel] = useState("WhatsApp");
   const [advancedOpen, setAdvancedOpen] = useState(false);
   const [historyOpen, setHistoryOpen] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -66,12 +67,12 @@ export function IAAssistantTab() {
 
         <div className="mt-5 space-y-5">
           <div>
-            <Label className="text-xs uppercase tracking-wide">Selecionar Leads</Label>
+            <Label className="text-xs uppercase tracking-wide">Para quem gerar?</Label>
             <div className="mt-1.5 inline-flex w-full rounded-lg border border-border p-0.5">
               {([
-                ["unico", "Único"],
-                ["multiplos", "Múltiplos"],
-                ["perfil", "Perfil"],
+                ["unico", "Um cliente"],
+                ["grupo", "Grupo"],
+                ["todos", "Todos"],
               ] as const).map(([v, l]) => (
                 <button
                   key={v}
@@ -88,24 +89,59 @@ export function IAAssistantTab() {
               ))}
             </div>
 
-            {mode === "unico" ? (
-              <Input placeholder="Buscar lead..." className="mt-2" />
-            ) : (
-              <div className="mt-3 space-y-2">
+            {mode === "unico" && (
+              <div className="mt-2 space-y-1.5">
+                <Input
+                  placeholder="Buscar cliente pelo nome..."
+                  value={selectedClient}
+                  onChange={(e) => setSelectedClient(e.target.value)}
+                />
+                <p className="text-[11px] text-muted-foreground">
+                  A IA vai usar histórico de conversa, perfil e dados do CRM deste cliente.
+                </p>
+              </div>
+            )}
+
+            {mode === "grupo" && (
+              <div className="mt-2 space-y-2">
+                <Label className="text-[11px]">Categoria / Grupo</Label>
                 <div className="flex flex-wrap gap-1.5">
-                  {["Stage: Avaliação", "Temperatura: Morno", "Tag: SaaS"].map((c) => (
-                    <span
+                  {[
+                    "Stage: Avaliação",
+                    "Stage: Proposta",
+                    "Stage: Negociação",
+                    "Temperatura: Quente",
+                    "Temperatura: Morno",
+                    "Temperatura: Frio",
+                    "Tag: SaaS",
+                    "Tag: Enterprise",
+                    "Sem resposta há 7+ dias",
+                  ].map((c) => (
+                    <button
                       key={c}
-                      className="rounded-full bg-accent px-2 py-0.5 text-[11px] text-accent-foreground"
+                      onClick={() => setSelectedGroup(c)}
+                      className={cn(
+                        "rounded-full px-2 py-0.5 text-[11px]",
+                        selectedGroup === c
+                          ? "bg-primary text-primary-foreground"
+                          : "bg-accent text-accent-foreground hover:bg-accent/70",
+                      )}
                     >
                       {c}
-                    </span>
+                    </button>
                   ))}
                 </div>
                 <div className="rounded-md bg-muted/50 p-2 text-xs text-muted-foreground">
-                  <span className="font-semibold text-foreground">23 leads</span> correspondem a estes critérios ·{" "}
+                  <span className="font-semibold text-foreground">23 leads</span> em{" "}
+                  <span className="font-medium text-foreground">{selectedGroup}</span> ·{" "}
                   <button className="text-primary hover:underline">Ver lista</button>
                 </div>
+              </div>
+            )}
+
+            {mode === "todos" && (
+              <div className="mt-2 rounded-md bg-muted/50 p-2 text-xs text-muted-foreground">
+                A IA vai gerar sugestões para <span className="font-semibold text-foreground">todos os clientes ativos</span> (124 leads).
               </div>
             )}
           </div>
@@ -150,21 +186,8 @@ export function IAAssistantTab() {
 
           <div>
             <Label className="text-xs uppercase tracking-wide">Canal</Label>
-            <div className="mt-2 flex gap-2">
-              {["WhatsApp", "E-mail", "SMS"].map((c) => (
-                <button
-                  key={c}
-                  onClick={() => setChannel(c)}
-                  className={cn(
-                    "flex-1 rounded-md border px-2 py-1.5 text-xs font-medium",
-                    channel === c
-                      ? "border-primary bg-primary/10 text-primary"
-                      : "border-border text-muted-foreground",
-                  )}
-                >
-                  {c}
-                </button>
-              ))}
+            <div className="mt-2 inline-flex items-center gap-1.5 rounded-md border border-primary bg-primary/10 px-3 py-1.5 text-xs font-medium text-primary">
+              WhatsApp
             </div>
           </div>
 
@@ -190,14 +213,6 @@ export function IAAssistantTab() {
             </button>
             {advancedOpen && (
               <div className="space-y-3 border-t border-border p-3">
-                <div>
-                  <Label className="text-[11px]">Modelo</Label>
-                  <select className="mt-1 w-full rounded-md border border-border bg-card p-1.5 text-xs">
-                    <option>GPT-4</option>
-                    <option>Claude</option>
-                    <option>Llama</option>
-                  </select>
-                </div>
                 <div>
                   <Label className="text-[11px]">Webhook n8n URL</Label>
                   <Input
