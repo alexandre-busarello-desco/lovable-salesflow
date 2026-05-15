@@ -9,9 +9,10 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import {
-  clientes, initials, statusLabel, statusClasses, fmtBRL,
-  type ClienteStatus,
+  clientes as initialClientes, initials, statusLabel, statusClasses, fmtBRL,
+  type ClienteStatus, type Cliente,
 } from "@/components/clientes/data";
+import { NewClienteDrawer } from "@/components/clientes/NewClienteDrawer";
 
 export const Route = createFileRoute("/clientes")({
   head: () => ({
