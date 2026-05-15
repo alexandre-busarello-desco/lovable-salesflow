@@ -139,26 +139,35 @@ function ClientesPage() {
               </thead>
               <tbody className="divide-y divide-border">
                 {filtered.map((c) => (
-                  <tr key={c.id} className="group cursor-pointer transition-colors hover:bg-muted/40">
+                  <tr
+                    key={c.id}
+                    onClick={() => navigate({ to: "/clientes/$id", params: { id: c.id } })}
+                    className="group cursor-pointer transition-colors hover:bg-muted/40"
+                  >
                     <td className="px-5 py-3">
-                      <Link to="/clientes/$id" params={{ id: c.id }} className="flex items-center gap-3">
+                      <div className="flex items-center gap-3">
                         <Avatar name={c.name} />
                         <div className="min-w-0">
                           <div className="font-medium text-foreground">{c.name}</div>
                           <div className="truncate text-xs text-muted-foreground">{c.email}</div>
                         </div>
-                      </Link>
+                      </div>
                     </td>
-                    <td className="px-5 py-3 text-foreground">
-                      <Link to="/clientes/$id" params={{ id: c.id }} className="block">{c.company}</Link>
-                    </td>
+                    <td className="px-5 py-3 text-foreground">{c.company}</td>
                     <td className="px-5 py-3 text-foreground">{c.plan}</td>
                     <td className="px-5 py-3 font-medium text-foreground">{fmtBRL(c.monthly)}</td>
                     <td className="px-5 py-3 text-foreground">{c.owner}</td>
                     <td className="px-5 py-3"><StatusPill status={c.status} /></td>
                     <td className="px-5 py-3 text-muted-foreground">{c.lastContact}</td>
                     <td className="px-5 py-3">
-                      <button className="rounded-md p-1 text-muted-foreground opacity-0 transition-opacity hover:bg-muted group-hover:opacity-100">
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          navigate({ to: "/clientes/$id", params: { id: c.id } });
+                        }}
+                        className="rounded-md p-1 text-muted-foreground opacity-0 transition-opacity hover:bg-muted group-hover:opacity-100"
+                        aria-label="Ver detalhes"
+                      >
                         <MoreVertical className="h-4 w-4" />
                       </button>
                     </td>
