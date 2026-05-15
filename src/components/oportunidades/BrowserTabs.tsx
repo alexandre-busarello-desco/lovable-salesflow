@@ -18,7 +18,7 @@ interface Props {
 
 export function BrowserTabs({ tabs, active, onSelect, onClose, onAdd }: Props) {
   return (
-    <div className="flex items-end gap-1 border-b border-border">
+    <div className="flex items-end gap-1 overflow-x-auto border-b border-border whitespace-nowrap">
       {tabs.map((t) => {
         const isActive = t.id === active;
         return (
