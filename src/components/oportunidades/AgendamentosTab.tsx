@@ -84,75 +84,77 @@ export function AgendamentosTab() {
 
       {view === "lista" ? (
         <div className="overflow-hidden rounded-xl border border-border bg-card shadow-card">
-          <table className="w-full text-sm">
-            <thead className="bg-muted/50 text-xs uppercase tracking-wide text-muted-foreground">
-              <tr>
-                <th className="px-4 py-3 text-left">Status</th>
-                <th className="px-4 py-3 text-left">Destinatário</th>
-                <th className="px-4 py-3 text-left">Template</th>
-                <th className="px-4 py-3 text-left">Envio</th>
-                <th className="px-4 py-3 text-left">Por</th>
-                <th className="px-4 py-3"></th>
-              </tr>
-            </thead>
-            <tbody>
-              {schedules.map((s) => {
-                return (
-                  <tr key={s.id} className="border-t border-border hover:bg-muted/30">
-                    <td className="px-4 py-3">
-                      <span
-                        className={cn(
-                          "inline-flex rounded-full border px-2 py-0.5 text-[11px] font-semibold",
-                          statusColors[s.status as ScheduleStatus],
-                        )}
-                      >
-                        {s.status}
-                      </span>
-                    </td>
-                    <td className="px-4 py-3">
-                      <div className="flex items-center gap-2.5">
-                        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/15 text-[11px] font-semibold text-primary">
-                          {initials(s.recipient)}
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[720px] text-sm">
+              <thead className="bg-muted/50 text-xs uppercase tracking-wide text-muted-foreground">
+                <tr>
+                  <th className="whitespace-nowrap px-4 py-3 text-left">Status</th>
+                  <th className="whitespace-nowrap px-4 py-3 text-left">Destinatário</th>
+                  <th className="whitespace-nowrap px-4 py-3 text-left">Template</th>
+                  <th className="whitespace-nowrap px-4 py-3 text-left">Envio</th>
+                  <th className="whitespace-nowrap px-4 py-3 text-left">Por</th>
+                  <th className="px-4 py-3"></th>
+                </tr>
+              </thead>
+              <tbody>
+                {schedules.map((s) => {
+                  return (
+                    <tr key={s.id} className="border-t border-border hover:bg-muted/30">
+                      <td className="whitespace-nowrap px-4 py-3">
+                        <span
+                          className={cn(
+                            "inline-flex rounded-full border px-2 py-0.5 text-[11px] font-semibold",
+                            statusColors[s.status as ScheduleStatus],
+                          )}
+                        >
+                          {s.status}
+                        </span>
+                      </td>
+                      <td className="px-4 py-3">
+                        <div className="flex items-center gap-2.5">
+                          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/15 text-[11px] font-semibold text-primary">
+                            {initials(s.recipient)}
+                          </div>
+                          <div className="min-w-0">
+                            <div className="whitespace-nowrap font-medium text-foreground">{s.recipient}</div>
+                            <div className="truncate text-xs text-muted-foreground">{s.company}</div>
+                          </div>
                         </div>
-                        <div>
-                          <div className="font-medium text-foreground">{s.recipient}</div>
-                          <div className="text-xs text-muted-foreground">{s.company}</div>
+                      </td>
+                      <td className="whitespace-nowrap px-4 py-3 font-medium" title={s.template}>
+                        <div className="flex items-center gap-2">
+                          <MessageCircle className="h-3.5 w-3.5 text-muted-foreground" />
+                          <span>{s.template}</span>
                         </div>
-                      </div>
-                    </td>
-                    <td className="px-4 py-3 font-medium" title={s.template}>
-                      <div className="flex items-center gap-2">
-                        <MessageCircle className="h-3.5 w-3.5 text-muted-foreground" />
-                        <span>{s.template}</span>
-                      </div>
-                    </td>
-                    <td className="px-4 py-3 text-muted-foreground">
-                      {s.when}
-                      {s.note && <div className="text-xs text-destructive">motivo: {s.note}</div>}
-                    </td>
-                    <td className="px-4 py-3 text-muted-foreground">{s.createdBy}</td>
-                    <td className="px-4 py-3 text-right">
-                      <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                          <button className="rounded p-1 hover:bg-muted">
-                            <MoreHorizontal className="h-4 w-4" />
-                          </button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent>
-                          <DropdownMenuItem onClick={() => openDetails(s)}>Ver detalhes</DropdownMenuItem>
-                          <DropdownMenuItem>Editar</DropdownMenuItem>
-                          <DropdownMenuItem>Pausar</DropdownMenuItem>
-                          <DropdownMenuItem>Reagendar</DropdownMenuItem>
-                          <DropdownMenuItem>Duplicar</DropdownMenuItem>
-                          <DropdownMenuItem className="text-destructive">Cancelar</DropdownMenuItem>
-                        </DropdownMenuContent>
-                      </DropdownMenu>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+                      </td>
+                      <td className="whitespace-nowrap px-4 py-3 text-muted-foreground">
+                        {s.when}
+                        {s.note && <div className="text-xs text-destructive">motivo: {s.note}</div>}
+                      </td>
+                      <td className="whitespace-nowrap px-4 py-3 text-muted-foreground">{s.createdBy}</td>
+                      <td className="px-4 py-3 text-right">
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <button className="rounded p-1 hover:bg-muted">
+                              <MoreHorizontal className="h-4 w-4" />
+                            </button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent>
+                            <DropdownMenuItem onClick={() => openDetails(s)}>Ver detalhes</DropdownMenuItem>
+                            <DropdownMenuItem>Editar</DropdownMenuItem>
+                            <DropdownMenuItem>Pausar</DropdownMenuItem>
+                            <DropdownMenuItem>Reagendar</DropdownMenuItem>
+                            <DropdownMenuItem>Duplicar</DropdownMenuItem>
+                            <DropdownMenuItem className="text-destructive">Cancelar</DropdownMenuItem>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         </div>
       ) : (
         <CalendarView />
