@@ -257,6 +257,11 @@ function ClientesPage() {
         onClose={() => setCreateOpen(false)}
         onCreate={(c) => setExtras((prev) => [c, ...prev])}
       />
+      <ClienteDetailsDrawer
+        cliente={details}
+        open={details !== null}
+        onClose={() => setDetails(null)}
+      />
     </div>
   );
 }
