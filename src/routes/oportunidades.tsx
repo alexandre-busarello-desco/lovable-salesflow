@@ -9,7 +9,7 @@ import {
   TrendingUp,
   ClipboardList,
   Clock,
-  Settings as SettingsIcon,
+  CalendarPlus,
 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -22,10 +22,8 @@ import { KpiCard } from "@/components/dashboard/KpiCard";
 import { BrowserTabs, type BrowserTab } from "@/components/oportunidades/BrowserTabs";
 import { TemplatesTab } from "@/components/oportunidades/TemplatesTab";
 import { TemplateEditorModal } from "@/components/oportunidades/TemplateEditorModal";
+import { AgendarEnvioTab } from "@/components/oportunidades/AgendarEnvioTab";
 import { AgendamentosTab } from "@/components/oportunidades/AgendamentosTab";
-import { NovoAgendamentoModal } from "@/components/oportunidades/NovoAgendamentoModal";
-import { AutomacoesTab } from "@/components/oportunidades/AutomacoesTab";
-import { NovaAutomacaoModal } from "@/components/oportunidades/NovaAutomacaoModal";
 import { IAAssistantTab } from "@/components/oportunidades/IAAssistantTab";
 import type { Template } from "@/components/oportunidades/data";
 
@@ -44,8 +42,8 @@ export const Route = createFileRoute("/oportunidades")({
 
 const defaultTabs: BrowserTab[] = [
   { id: "templates", label: "Templates", icon: ClipboardList },
-  { id: "agendamentos", label: "Agendamentos", icon: Clock },
-  { id: "automacoes", label: "Automações", icon: SettingsIcon },
+  { id: "agendar", label: "Agendar Envio", icon: CalendarPlus },
+  { id: "agendamentos", label: "Envios Programados", icon: Clock },
   { id: "ia", label: "IA Assistant", icon: Bot },
 ];
 
@@ -54,8 +52,6 @@ function OportunidadesPage() {
   const [active, setActive] = useState("templates");
   const [editorOpen, setEditorOpen] = useState(false);
   const [editing, setEditing] = useState<Template | undefined>();
-  const [agOpen, setAgOpen] = useState(false);
-  const [autoOpen, setAutoOpen] = useState(false);
 
   const openEditor = (t?: Template) => {
     setEditing(t);
@@ -99,24 +95,18 @@ function OportunidadesPage() {
               Novo Template
             </button>
             <button
-              onClick={() => {
-                setActive("agendamentos");
-                setAgOpen(true);
-              }}
+              onClick={() => setActive("agendar")}
+              className="flex w-full items-center gap-2 rounded-md px-2 py-2 text-sm hover:bg-muted"
+            >
+              <CalendarPlus className="h-4 w-4 text-primary" />
+              Agendar Envio
+            </button>
+            <button
+              onClick={() => setActive("agendamentos")}
               className="flex w-full items-center gap-2 rounded-md px-2 py-2 text-sm hover:bg-muted"
             >
               <Clock className="h-4 w-4 text-primary" />
-              Novo Agendamento
-            </button>
-            <button
-              onClick={() => {
-                setActive("automacoes");
-                setAutoOpen(true);
-              }}
-              className="flex w-full items-center gap-2 rounded-md px-2 py-2 text-sm hover:bg-muted"
-            >
-              <SettingsIcon className="h-4 w-4 text-primary" />
-              Nova Automação
+              Ver Envios Programados
             </button>
             <button
               onClick={() => setActive("ia")}
@@ -179,8 +169,8 @@ function OportunidadesPage() {
 
         <div className="rounded-b-xl rounded-tr-xl border border-t-0 border-border bg-background p-5">
           {active === "templates" && <TemplatesTab onOpen={openEditor} />}
+          {active === "agendar" && <AgendarEnvioTab onScheduled={() => setActive("agendamentos")} />}
           {active === "agendamentos" && <AgendamentosTab />}
-          {active === "automacoes" && <AutomacoesTab onNew={() => setAutoOpen(true)} />}
           {active === "ia" && <IAAssistantTab />}
         </div>
       </div>
@@ -190,8 +180,6 @@ function OportunidadesPage() {
         onClose={() => setEditorOpen(false)}
         template={editing}
       />
-      <NovoAgendamentoModal open={agOpen} onClose={() => setAgOpen(false)} />
-      <NovaAutomacaoModal open={autoOpen} onClose={() => setAutoOpen(false)} />
     </div>
   );
 }
