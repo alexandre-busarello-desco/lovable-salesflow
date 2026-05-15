@@ -179,7 +179,7 @@ function OportunidadesPage() {
 
         <div className="rounded-b-xl rounded-tr-xl border border-t-0 border-border bg-background p-5">
           {active === "templates" && <TemplatesTab onOpen={openEditor} />}
-          {active === "agendamentos" && <AgendamentosTab onNew={() => setAgOpen(true)} />}
+          {active === "agendamentos" && <AgendamentosTab />}
           {active === "automacoes" && <AutomacoesTab onNew={() => setAutoOpen(true)} />}
           {active === "ia" && <IAAssistantTab />}
         </div>
