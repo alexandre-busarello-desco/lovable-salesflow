@@ -118,6 +118,13 @@ function OportunidadesPage() {
               <SettingsIcon className="h-4 w-4 text-primary" />
               Nova Automação
             </button>
+            <button
+              onClick={() => setActive("ia")}
+              className="flex w-full items-center gap-2 rounded-md px-2 py-2 text-sm hover:bg-muted"
+            >
+              <Bot className="h-4 w-4 text-primary" />
+              Novo Fluxo de IA
+            </button>
           </PopoverContent>
         </Popover>
       </div>
