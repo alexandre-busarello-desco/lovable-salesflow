@@ -77,28 +77,6 @@ export function TemplatesTab({ onOpen }: { onOpen: (t?: Template) => void }) {
 
         <div className="mt-5">
           <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-            Canal
-          </h4>
-          <div className="flex flex-wrap gap-1.5">
-            {channels.map((c) => (
-              <button
-                key={c}
-                onClick={() => toggleChan(c)}
-                className={cn(
-                  "rounded-full px-2.5 py-1 text-xs font-medium transition-colors",
-                  chans.includes(c)
-                    ? "bg-primary text-primary-foreground"
-                    : "bg-muted text-muted-foreground hover:bg-accent",
-                )}
-              >
-                {c}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="mt-5">
-          <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
             Ordenar por
           </h4>
           <div className="space-y-1">
