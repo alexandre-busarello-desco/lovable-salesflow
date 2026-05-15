@@ -65,10 +65,6 @@ export function AgendamentosTab({ onNew }: { onNew: () => void }) {
               Calendário
             </button>
           </div>
-          <Button onClick={onNew} className="gap-2">
-            <Plus className="h-4 w-4" />
-            Novo Agendamento
-          </Button>
         </div>
       </div>
 
